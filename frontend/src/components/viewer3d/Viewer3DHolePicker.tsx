@@ -132,10 +132,10 @@ export default function Viewer3DHolePicker({
                 setFilter(fk);
                 setFocusIdx(0);
               }}
-              className={`rounded-md px-2 py-1 text-[10px] font-bold transition-colors ${
+              className={`rounded-md px-2 py-1 text-[10px] font-bold border transition-colors ${
                 filter === fk
-                  ? 'bg-[var(--accent)] text-white'
-                  : 'bg-navy-900 text-slate-300 hover:bg-navy-850'
+                  ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)]'
+                  : 'border-transparent bg-navy-900 text-slate-300 hover:bg-navy-850'
               }`}
             >
               {lbl}
@@ -165,29 +165,29 @@ export default function Viewer3DHolePicker({
                 key={h.id}
                 type="button"
                 onClick={() => onSelectHole(h.id)}
-                className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors ${
+                className={`w-full flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                   isSel
-                    ? 'bg-[var(--accent)] text-white font-bold'
+                    ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] font-bold'
                     : isKbd
-                    ? 'bg-navy-850 text-slate-100'
-                    : 'hover:bg-navy-900 text-slate-200'
+                    ? 'border-transparent bg-navy-850 text-slate-100'
+                    : 'border-transparent hover:bg-navy-900 text-slate-200'
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
                   <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/25 dark:border-white/30"
+                    className="lito-chip w-2.5 h-2.5 rounded-full shrink-0 border border-black/25 dark:border-white/30"
                     style={{ backgroundColor: bg || h.dominant_color || '#94A3B8' }}
                   />
                   <span className="truncate font-semibold">{h.id}</span>
                 </span>
                 <span
                   className={`flex items-center gap-1.5 shrink-0 text-[10px] tabular-nums ${
-                    isSel ? 'text-white/95' : 'text-slate-400'
+                    isSel ? 'text-[var(--active-text)] font-bold' : 'text-slate-400'
                   }`}
                 >
                   {bg ? (
                     <span
-                      className="rounded px-1.5 py-0.5 text-[9.5px] font-bold border max-w-[118px] truncate"
+                      className="lito-chip rounded px-1.5 py-0.5 text-[9.5px] font-bold border max-w-[118px] truncate"
                       style={{ backgroundColor: bg, color: text, borderColor: border }}
                       title={h.dominant_lito}
                     >

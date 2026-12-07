@@ -24,6 +24,16 @@ export const TEST_COLORS: Record<string, string> = {
   PF: '#0891B2',
 };
 
+/** Badges de ensayo con contraste WCAG 2.2 AA (>= 4.8:1) */
+export const TEST_BADGE_STYLES: Record<string, { bg: string; text: string }> = {
+  UCS: { bg: '#1D4ED8', text: '#FFFFFF' },
+  TI: { bg: '#F59E0B', text: '#0F172A' },
+  CE: { bg: '#15803D', text: '#FFFFFF' },
+  CD: { bg: '#7E22CE', text: '#FFFFFF' },
+  TX: { bg: '#DC2626', text: '#FFFFFF' },
+  PF: { bg: '#0E7490', text: '#FFFFFF' },
+};
+
 export const CHART_SERIES_PALETTE = [
   '#1D4ED8',
   '#9333EA',

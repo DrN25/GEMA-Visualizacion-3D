@@ -9,7 +9,7 @@ export default function BrandLogo({ onClick }: BrandLogoProps) {
       onClick={onClick}
       className="flex items-center gap-2.5 text-left group min-w-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
     >
-      <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0A3D6E] to-[#0E70CE] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+      <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0369A1] to-[#006AE6] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
         {/* Ícono geométrico minimalista: cubo isométrico 3D con eje de sondaje */}
         <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
           <path
@@ -40,7 +40,7 @@ export default function BrandLogo({ onClick }: BrandLogoProps) {
         <h1 className="font-black text-xs tracking-wide text-white uppercase leading-none">
           Ensayos
         </h1>
-        <p className="text-[11px] text-[#7DD3FC] font-bold tracking-wide truncate mt-1 leading-none">
+        <p className="text-[11px] text-[#38BDF8] font-bold tracking-wide truncate mt-1 leading-none">
           Visualización 3D
         </p>
       </div>

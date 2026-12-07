@@ -51,7 +51,7 @@ export default function Viewer3DToolbar({
   const baseBtnCls =
     'w-8 h-8 rounded-lg border border-navy-800 bg-navy-950/95 text-slate-200 hover:border-[var(--accent)] hover:text-[var(--accent-text)] flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]';
   const activeBtnCls =
-    'w-8 h-8 rounded-lg border border-[var(--accent)] bg-[var(--accent)] text-white flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]';
+    'w-8 h-8 rounded-lg border border-[var(--active-border)] bg-[var(--active-bg)] text-[var(--active-text)] flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]';
 
   return (
     <>
@@ -135,7 +135,7 @@ export default function Viewer3DToolbar({
               step={0.1}
               value={radiusScale}
               onChange={(e) => onRadiusChange(parseFloat(e.target.value) || 1.0)}
-              className="w-full accent-[#0B6BCB]"
+              className="w-full accent-[#006AE6]"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function Viewer3DToolbar({
               step={0.1}
               value={ringHeightScale}
               onChange={(e) => onRingHeightChange(parseFloat(e.target.value) || 0.7)}
-              className="w-full accent-[#0B6BCB]"
+              className="w-full accent-[#006AE6]"
             />
           </div>
 
@@ -171,7 +171,7 @@ export default function Viewer3DToolbar({
               step={0.25}
               value={exagY}
               onChange={(e) => onExagChange(parseFloat(e.target.value) || 1.0)}
-              className="w-full accent-[#0B6BCB]"
+              className="w-full accent-[#006AE6]"
             />
           </div>
 
@@ -189,10 +189,10 @@ export default function Viewer3DToolbar({
                   key={m}
                   type="button"
                   onClick={() => onLabelModeChange(m)}
-                  className={`rounded-md py-1 text-[11px] font-bold transition-colors ${
+                  className={`rounded-md border py-1 text-[11px] font-bold transition-colors ${
                     labelMode === m
-                      ? 'bg-[var(--accent)] text-white'
-                      : 'text-slate-300 hover:bg-navy-850'
+                      ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)]'
+                      : 'border-transparent text-slate-300 hover:bg-navy-850'
                   }`}
                 >
                   {lbl}
@@ -207,7 +207,7 @@ export default function Viewer3DToolbar({
                 type="checkbox"
                 checked={showRings}
                 onChange={(e) => onShowRingsChange(e.target.checked)}
-                className="rounded accent-[#0B6BCB]"
+                className="rounded accent-[#006AE6]"
               />
               <span>Discos de ensayos especiales</span>
             </label>
@@ -216,7 +216,7 @@ export default function Viewer3DToolbar({
                 type="checkbox"
                 checked={showTopo}
                 onChange={(e) => onShowTopoChange(e.target.checked)}
-                className="rounded accent-[#0B6BCB]"
+                className="rounded accent-[#006AE6]"
               />
               <span>Superficie topográfica</span>
             </label>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Maximize2 } from 'lucide-react';
 import type { LogicalAssay } from '../../types/geomechanics';
-import { TEST_COLORS } from '../../config/constants';
+import { TEST_BADGE_STYLES } from '../../config/constants';
 import { firstRowVal, fmtNum } from '../../utils/format';
 import ScatterPlotChart, { type EnvelopeLine } from '../charts/ScatterPlotChart';
 import ChartModal from '../ui/ChartModal';
@@ -19,7 +19,7 @@ function KpiBox({ label, value }: { label: string; value: string }) {
 
 export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
   const tc = assay.test_code;
-  const tCol = TEST_COLORS[tc] || '#1D4ED8';
+  const badgeStyle = TEST_BADGE_STYLES[tc] || { bg: '#006AE6', text: '#FFFFFF' };
   const rows = assay.rows || [];
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -105,8 +105,8 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-navy-800 bg-navy-900">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="rounded px-1.5 py-0.5 text-[10px] font-black text-white"
-            style={{ backgroundColor: tCol }}
+            className="rounded px-1.5 py-0.5 text-[10px] font-black"
+            style={{ backgroundColor: badgeStyle.bg, color: badgeStyle.text }}
           >
             {tc}
           </span>
@@ -123,7 +123,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
 
         <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-400">
           <span
-            className="rounded px-1.5 py-0.5 font-bold border"
+            className="lito-chip rounded px-1.5 py-0.5 font-bold border"
             style={{
               backgroundColor: assay.combo_meta.bg,
               color: assay.combo_meta.text,
@@ -203,7 +203,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
               title={`Corte Directo (CD) — ${assay.assay_key}`}
               subtitle={`Profundidad ${fmtNum(assay.from_m)} – ${fmtNum(assay.to_m)} m · Lab: ${lab} · Fractura: ${cdData.frac}`}
               badges={
-                <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="rounded-md border border-purple-700/30 bg-purple-100 px-2.5 py-1 text-[11px] font-bold text-purple-950 dark:border-purple-400/35 dark:bg-purple-950/75 dark:text-purple-100 tabular-nums">
                   c = {fmtNum(cdData.coh, 3, ' MPa')} · φ = {fmtNum(cdData.fri, 2, '°')}
                 </span>
               }
@@ -287,7 +287,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
               title={`Compresión Triaxial (TX) — ${assay.assay_key}`}
               subtitle={`Profundidad ${fmtNum(assay.from_m)} – ${fmtNum(assay.to_m)} m · Lab: ${lab} · Sector: ${sector}`}
               badges={
-                <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="rounded-md border border-rose-700/30 bg-rose-100 px-2.5 py-1 text-[11px] font-bold text-rose-950 dark:border-rose-400/35 dark:bg-rose-950/75 dark:text-rose-100 tabular-nums">
                   σci = {fmtNum(txData.sigCi, 2, ' MPa')} · mi = {fmtNum(txData.mi, 2)} · c ={' '}
                   {fmtNum(txData.coh, 2, ' MPa')} · φ = {fmtNum(txData.fri, 2, '°')}
                 </span>

@@ -15,19 +15,26 @@
   --navy-200: 51, 65, 85;
   --navy-300: 71, 85, 105;
   --navy-400: 100, 116, 139;
-  --navy-500: 11, 107, 203;  /* #0B6BCB Azul zafiro-océano vivo */
-  --navy-600: 9, 86, 166;    /* #0956A6 */
+  --navy-500: 0, 106, 230;   /* #006AE6 Azul azure vivo */
+  --navy-600: 0, 85, 189;    /* #0055BD */
   --navy-700: 15, 41, 66;    /* #0F2942 Azul marino estructural */
   --navy-800: 216, 226, 236; /* #D8E2EC borde limpio */
   --navy-850: 229, 236, 244; /* #E5ECF4 hover sutil */
   --navy-900: 241, 245, 249; /* #F1F5F9 superficie sutil */
   --navy-950: 255, 255, 255; /* #FFFFFF tarjeta */
 
-  /* Tokens semánticos de acento (WCAG AA >= 5.2:1 con blanco) */
-  --accent: #0B6BCB;
-  --accent-hover: #0956A6;
-  --accent-soft: #E8F3FC;
-  --accent-text: #0B6BCB;
+  /* Tokens semánticos de acento (WCAG AA >= 5.5:1 con blanco) */
+  --accent: #0062D1;
+  --accent-hover: #004FA8;
+  --accent-soft: #E6F1FF;
+  --accent-text: #0055BA;
+
+  /* Estados activos (Modo Claro: botón sólido vivo) */
+  --active-bg: #0062D1;
+  --active-text: #FFFFFF;
+  --active-border: transparent;
+  --row-active-bg: #E6F1FF;
+  --row-active-text: #0F172A;
 
   /* Slate invertido para legibilidad >= 6.5:1 sobre blanco/canvas */
   --slate-50: 15, 23, 42;
@@ -57,23 +64,30 @@
   --navy-200: 203, 213, 225;
   --navy-300: 148, 163, 184;
   --navy-400: 56, 189, 248;
-  --navy-500: 14, 112, 206;  /* #0E70CE Azul zafiro-océano vivo */
-  --navy-600: 11, 94, 176;   /* #0B5EB0 */
+  --navy-500: 0, 109, 232;   /* #006DE8 Azul azure vivo */
+  --navy-600: 10, 124, 255;  /* #0A7CFF */
   --navy-700: 15, 41, 66;    /* #0F2942 */
   --navy-800: 30, 41, 59;    /* #1E293B borde obsidiana */
   --navy-850: 15, 23, 42;    /* #0F172A hover */
   --navy-900: 9, 15, 29;     /* #090F1D tarjeta obsidiana */
   --navy-950: 2, 4, 10;      /* #02040A fondo negro profundo */
 
-  --accent: #0E70CE;
-  --accent-hover: #0B5EB0;
-  --accent-soft: #0C2540;
+  --accent: #006DE8;
+  --accent-hover: #0A7CFF;
+  --accent-soft: rgba(14, 165, 233, 0.18);
   --accent-text: #38BDF8;
 
+  /* Estados activos (Modo Oscuro: tinte translúcido vivo estilo Ensayos Especiales) */
+  --active-bg: rgba(14, 165, 233, 0.18);
+  --active-text: #38BDF8;
+  --active-border: rgba(56, 189, 248, 0.42);
+  --row-active-bg: rgba(14, 165, 233, 0.16);
+  --row-active-text: #E0F2FE;
+
   --slate-50: 248, 250, 252;
-  --slate-100: 241, 245, 249;
-  --slate-200: 226, 232, 240;
-  --slate-300: 203, 213, 225;
+  --slate-100: 230, 237, 243;
+  --slate-200: 214, 224, 235;
+  --slate-300: 185, 198, 214;
   --slate-400: 148, 163, 184;
   --slate-500: 148, 163, 184;
   --slate-600: 100, 116, 139;
@@ -194,10 +208,20 @@
 }
 
 .dark .v3d-hole-label.active {
-  background: #0E70CE;
+  z-index: 14;
+  background: #006DE8;
   color: #FFFFFF;
   border-color: #7DD3FC;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32);
+}
+
+/* Suavizado confortable solo en modo oscuro para litologías neón (00FFFF, etc.) */
+.dark .lito-chip {
+  filter: brightness(0.82) saturate(0.84);
+}
+
+.dark .lito-chart-surface svg {
+  filter: brightness(0.86) saturate(0.86);
 }
 
 @media (prefers-reduced-motion: reduce) {

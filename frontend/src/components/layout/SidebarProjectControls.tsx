@@ -38,10 +38,10 @@ export default function SidebarProjectControls() {
             type="button"
             disabled={isLoadingProject}
             onClick={() => void setSourceMode('sql')}
-            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
+            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
               sourceMode === 'sql'
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
+                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
+                : 'border-transparent text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
             }`}
           >
             <Database size={12} aria-hidden="true" />
@@ -51,10 +51,10 @@ export default function SidebarProjectControls() {
             type="button"
             disabled={isLoadingProject}
             onClick={() => void setSourceMode('excel')}
-            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
+            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
               sourceMode === 'excel'
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
+                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
+                : 'border-transparent text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
             }`}
           >
             <FileSpreadsheet size={12} aria-hidden="true" />

@@ -95,7 +95,7 @@ export default function LithologyAnalysisView() {
             {rows.map((st) => (
               <div key={st.combo_key} className="flex items-center gap-2">
                 <span
-                  className="rounded-md px-2.5 py-1 text-[11px] font-bold border"
+                  className="lito-chip rounded-md px-2.5 py-1 text-[11px] font-bold border"
                   style={{
                     backgroundColor: st.meta.bg,
                     color: st.meta.text,
@@ -169,7 +169,7 @@ export default function LithologyAnalysisView() {
                 <tr key={r.combo_key} className="hover:bg-navy-900/60">
                   <td className="py-2 px-3">
                     <span
-                      className="inline-block rounded px-2 py-0.5 text-[11px] font-bold border"
+                      className="lito-chip inline-block rounded px-2 py-0.5 text-[11px] font-bold border"
                       style={{
                         backgroundColor: r.meta.bg,
                         color: r.meta.text,

@@ -91,13 +91,13 @@ export default function BottomPanels() {
                       onClick={() => setSelectedLito(r.combo_key)}
                       className={`cursor-pointer transition-colors ${
                         isAct
-                          ? 'bg-[var(--accent-soft)] dark:bg-[var(--accent)] text-[#0F172A] dark:text-white font-bold'
+                          ? 'bg-[var(--row-active-bg)] text-[var(--row-active-text)] font-bold'
                           : 'hover:bg-navy-900/70 text-slate-200'
                       }`}
                     >
                       <td className="py-1.5 px-2.5 flex items-center gap-1.5">
                         <span
-                          className="w-2.5 h-2.5 rounded-sm shrink-0 border"
+                          className="lito-chip w-2.5 h-2.5 rounded-sm shrink-0 border"
                           style={{ backgroundColor: r.meta.bg, borderColor: r.meta.border }}
                         />
                         <span className="truncate">{r.combo_key}</span>

@@ -34,7 +34,7 @@ export default function TopBar() {
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] dark:bg-[#7DD3FC] shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#006AE6] dark:bg-[#38BDF8] shrink-0" />
             <h2 className="text-xs sm:text-sm md:text-base font-black text-slate-100 tracking-wide truncate uppercase">
               VISUALIZACIÓN 3D DE LOGUEO Y ENSAYOS ESPECIALES
             </h2>
@@ -58,13 +58,17 @@ export default function TopBar() {
             role="tab"
             aria-selected={activeView === 'inicio'}
             onClick={() => setActiveView('inicio')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
               activeView === 'inicio'
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'text-slate-200 hover:bg-navy-850'
+                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
+                : 'border-transparent text-slate-200 hover:bg-navy-850'
             }`}
           >
-            <Box size={14} aria-hidden="true" />
+            <Box
+              size={14}
+              aria-hidden="true"
+              className={activeView === 'inicio' ? 'text-[var(--active-text)]' : 'text-[#006AE6] dark:text-[#38BDF8]'}
+            />
             <span>Visualización 3D</span>
           </button>
           <button
@@ -72,13 +76,17 @@ export default function TopBar() {
             role="tab"
             aria-selected={activeView === 'taladro'}
             onClick={() => setActiveView('taladro')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
               activeView === 'taladro'
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'text-slate-200 hover:bg-navy-850'
+                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
+                : 'border-transparent text-slate-200 hover:bg-navy-850'
             }`}
           >
-            <Activity size={14} aria-hidden="true" />
+            <Activity
+              size={14}
+              aria-hidden="true"
+              className={activeView === 'taladro' ? 'text-[var(--active-text)]' : 'text-[#006AE6] dark:text-[#38BDF8]'}
+            />
             <span>Análisis por Taladro</span>
           </button>
         </div>

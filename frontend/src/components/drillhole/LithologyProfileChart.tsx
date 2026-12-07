@@ -53,12 +53,12 @@ function ProfileColumnSvg({
   }, [hoverInfo]);
   const eohVal = detail.meta.eoh || 100;
   const isLarge = height >= 420;
-  const W = isLarge ? 620 : 260;
+  const W = isLarge ? 640 : 310;
   const H = height;
   const padTop = 14;
   const padBot = 14;
-  const padLeft = isLarge ? 64 : 44;
-  const padRight = selectedAssay ? (isLarge ? 140 : 68) : isLarge ? 64 : 22;
+  const padLeft = isLarge ? 84 : selectedAssay ? 66 : 52;
+  const padRight = selectedAssay ? (isLarge ? 152 : 106) : isLarge ? 64 : 24;
   const plotH = H - padTop - padBot;
 
   const zoomData = useMemo(() => {
@@ -168,7 +168,7 @@ function ProfileColumnSvg({
 
   return (
     <div
-      className="relative rounded-lg border border-navy-800 bg-navy-900/50 p-1.5"
+      className="lito-chart-surface relative rounded-lg border border-navy-800 bg-navy-900/50 p-1.5"
       onMouseLeave={clearHover}
     >
       <svg
@@ -191,7 +191,7 @@ function ProfileColumnSvg({
                 strokeDasharray="2 3"
               />
               <text
-                x={padLeft - 6}
+                x={padLeft - 7}
                 y={y + 3.5}
                 textAnchor="end"
                 className="fill-slate-400 text-[9.5px] font-mono tabular-nums"
@@ -203,10 +203,10 @@ function ProfileColumnSvg({
         })}
 
         <text
-          x={12}
+          x={10}
           y={H / 2}
           textAnchor="middle"
-          transform={`rotate(-90 12 ${H / 2})`}
+          transform={`rotate(-90 10 ${H / 2})`}
           className="fill-slate-200 text-[10px] font-bold"
         >
           Profundidad (m)
@@ -289,11 +289,11 @@ function ProfileColumnSvg({
               strokeWidth={2.3}
               rx={2.5}
             />
-            <g transform={`translate(${colX + colW + 10}, ${0.5 * (toY(sampleBand.lo) + toY(sampleBand.hi))})`}>
+            <g transform={`translate(${colX + colW + 8}, ${0.5 * (toY(sampleBand.lo) + toY(sampleBand.hi))})`}>
               <rect
                 x={0}
                 y={-15}
-                width={isLarge ? 105 : 58}
+                width={isLarge ? 124 : 92}
                 height={29}
                 rx={4}
                 fill="#FFFFFF"
@@ -303,7 +303,7 @@ function ProfileColumnSvg({
               <text x={6} y={-4} fill="#0F172A" className="text-[9.5px] font-black">
                 {selectedAssay?.test_code}
               </text>
-              <text x={6} y={8} fill="#334155" className="text-[8.5px] font-mono font-bold tabular-nums">
+              <text x={6} y={8} fill="#334155" className="text-[8px] font-mono font-bold tabular-nums">
                 {sampleBand.aFrom.toFixed(1)}–{sampleBand.aTo.toFixed(1)}m
               </text>
             </g>
@@ -424,7 +424,7 @@ export default function LithologyProfileChart({
           <span
             key={m.combo_key}
             title={m.group}
-            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold border"
+            className="lito-chip inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold border"
             style={{ backgroundColor: m.bg, color: m.text, borderColor: m.border }}
           >
             {m.display_text}

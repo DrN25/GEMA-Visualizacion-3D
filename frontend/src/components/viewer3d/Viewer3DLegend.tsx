@@ -64,7 +64,7 @@ export default function Viewer3DLegend({
                       title={`Clic para filtrar ${tp.code}`}
                       className={`flex items-center justify-between gap-1 rounded px-1.5 py-1 text-[10px] border transition-all ${
                         isAct
-                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white font-bold'
+                          ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] font-bold'
                           : 'border-transparent hover:bg-navy-900 text-slate-200'
                       } ${isDim ? 'opacity-40' : ''}`}
                     >
@@ -100,13 +100,13 @@ export default function Viewer3DLegend({
                       title={`${lp.code}${lp.name ? ` — ${lp.name}` : ''}`}
                       className={`w-full flex items-center justify-between gap-1.5 rounded px-1.5 py-0.5 text-[10px] border transition-all ${
                         isAct
-                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white font-bold'
+                          ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] font-bold'
                           : 'border-transparent hover:bg-navy-900 text-slate-200'
                       } ${isDim ? 'opacity-40' : ''}`}
                     >
                       <span className="flex items-center gap-1.5 min-w-0">
                         <span
-                          className="w-2.5 h-2.5 rounded-sm shrink-0 border"
+                          className="lito-chip w-2.5 h-2.5 rounded-sm shrink-0 border"
                           style={{ backgroundColor: lp.bg, borderColor: lp.border }}
                         />
                         <span className="truncate font-semibold">{lp.code}</span>

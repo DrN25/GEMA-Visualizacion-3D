@@ -21,9 +21,11 @@ Este repositorio contiene la plataforma **Ensayos · Visualización 3D** (`backe
 
 ## 2. Sistema de Diseño, Modo Claro/Oscuro y WCAG 2.2 AA
 - **Modo Claro por defecto**: la clave local es `gema_vis3d_theme` (`src/utils/theme.ts`), con `<html class="light notranslate">` en `index.html`.
-- **Paleta Azul Marino Estructural + Zafiro-Océano Vivo (Regla 60-30-10)**:
-  - **Modo Claro (30% estructura / 60% lienzo / 10% acento)**: sidebar y cabeceras principales en azul marino `#0F2942` (texto blanco/`#CBD5E1`, barra lateral inferior `#0A1E33`), fondo canvas `#F4F7FA`, tarjetas `.surface-card` `#FFFFFF` con borde `#D8E2EC`, y botones de acción en azul zafiro vivo `#0B6BCB` (`--accent`, hover `#0956A6`, contraste `5.28:1` con texto blanco).
-  - **Modo Oscuro Negro Obsidiana** (alineado a *Ensayos Especiales*): fondo app `#02040A`, tarjetas `#090F1D`, sidebar `#050914`, borde `#1E293B` y acento vivo `#0E70CE` (`--accent`, contraste `4.97:1` con texto blanco) con texto técnico `--accent-text: #38BDF8`.
+- **Paleta Azul Marino Estructural + Azure Vivo (Regla 60-30-10)**:
+  - **Modo Claro (30% estructura / 60% lienzo / 10% acento)**: sidebar y cabeceras principales en azul marino `#0F2942` (texto blanco/`#CBD5E1`, barra lateral inferior `#0A1E33`), fondo canvas `#F4F7FA`, tarjetas `.surface-card` `#FFFFFF` con borde `#D8E2EC`, botones de acción en azul azure vivo `#006AE6` (`--accent`, hover `#0055BD`, contraste `5.00:1` con texto blanco) y botón destacado `Registro de Ensayos Especiales` con degradado océano-azure (`#0369A1` → `#006AE6`).
+  - **Modo Oscuro Negro Obsidiana** (alineado a *Ensayos Especiales*): fondo app `#02040A`, tarjetas `#090F1D`, sidebar `#050914`, borde `#1E293B` y acento vivo `#006DE8` (`--accent`) con texto e íconos técnicos `#38BDF8`.
+  - **Estados activos diferenciados por tema (`--active-*`)**: usar `bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)]` para ítems seleccionados (sólido `#006AE6` en claro; tinte translúcido `rgba(14, 165, 233, 0.18)` + `#38BDF8` en oscuro). Usar `.lito-chip` y `.lito-chart-surface` en chips/SVG litológicos para suavizar ligeramente el brillo en modo oscuro.
+  - **Modales con tira de `badges`**: usar pills tintados explícitos con variantes claro/oscuro (p. ej. `bg-purple-100 text-purple-950 dark:bg-purple-950/75 dark:text-purple-100`), nunca `bg-white/15 text-white`.
 - **Variables CSS semánticas (`src/index.css`)**:
   - Usar `bg-[var(--accent)]`, `hover:bg-[var(--accent-hover)]`, `text-[var(--accent-text)]` y `border-[var(--accent)]` para los controles primarios.
   - Precaución con tokens invertidos (`slate-*` y `navy-*`): dentro de cabeceras oscuras fijas (`bg-[#163A5F]` o `#0F2942`), usar colores **literales** (`text-white` / `text-[#E2E8F0]`), nunca `text-slate-100`, para evitar texto oscuro en modo claro.

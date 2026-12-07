@@ -93,20 +93,20 @@ export default function Sidebar() {
                         type="button"
                         onClick={() => handleNav(id)}
                         aria-current={active ? 'page' : undefined}
-                        className={`relative flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
+                        className={`relative flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
                           active
-                            ? 'bg-[var(--accent)] text-white font-bold shadow-sm'
-                            : 'text-[#E2E8F0] hover:bg-[#163656] dark:hover:bg-[#0F172A] hover:text-white font-semibold'
+                            ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] font-bold shadow-sm'
+                            : 'border-transparent text-[#E2E8F0] hover:bg-[#163656] dark:hover:bg-[#0F172A] hover:text-white font-semibold'
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={`shrink-0 ${active ? 'text-white' : 'text-[#7DD3FC]'}`}
+                          className={`shrink-0 ${active ? 'text-[var(--active-text)]' : 'text-[#38BDF8]'}`}
                           aria-hidden="true"
                         />
                         <span className="truncate leading-tight tracking-wide">{label}</span>
                         {active && (
-                          <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-1 rounded-l-md bg-[#7DD3FC]" />
+                          <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-1 rounded-l-md bg-[#7DD3FC] dark:bg-[#38BDF8]" />
                         )}
                       </button>
                     );
@@ -125,13 +125,15 @@ export default function Sidebar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`Ir a Registro de Ensayos Especiales (${ENSAYOS_ESPECIALES_URL})`}
-                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#285178] dark:border-[#1E293B] bg-[#163656] hover:bg-[#1E4770] dark:bg-[#0B1528] dark:hover:bg-[#13223D] px-2.5 py-2 text-[11px] font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#38BDF8]/30 bg-gradient-to-r from-[#0369A1] to-[#006AE6] hover:from-[#0284C7] hover:to-[#0A7CFF] px-2.5 py-2 text-[11px] font-bold text-white shadow-md shadow-[#006AE6]/25 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    <FlaskConical size={15} className="shrink-0 text-[#7DD3FC]" aria-hidden="true" />
+                    <span className="p-1 rounded-md bg-white/15 text-white shrink-0">
+                      <FlaskConical size={13} aria-hidden="true" />
+                    </span>
                     <span className="leading-tight">Registro de Ensayos Especiales</span>
                   </span>
-                  <ExternalLink size={12} className="shrink-0 text-[#CBD5E1]" aria-hidden="true" />
+                  <ExternalLink size={12} className="shrink-0 text-white/90" aria-hidden="true" />
                 </a>
               </div>
             </nav>

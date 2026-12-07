@@ -50,7 +50,7 @@ export default function UcsHistogramChart({ stat, values, projectName, height = 
   const maxCount = Math.max(...bins.map((b) => b.count), 1);
 
   return (
-    <div className="relative w-full select-none" onMouseLeave={() => setHoverBin(null)}>
+    <div className="lito-chart-surface relative w-full select-none" onMouseLeave={() => setHoverBin(null)}>
       <div className="text-center text-xs font-bold text-slate-100 mb-0.5 truncate">
         Distribución Real UCS – {stat.combo_key}
       </div>

@@ -1,16 +1,38 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, RotateCcw, Search } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  FlaskConical,
+  Layers,
+  LayoutList,
+  LineChart,
+  RotateCcw,
+  Search,
+} from 'lucide-react';
 import {
   getActiveHoleDetail,
   getActiveHoleStructures,
   useAppStore,
 } from '../../store/useAppStore';
-import { SUBTABS, TEST_COLORS, TEST_NAMES_FULL, TEST_ORDER } from '../../config/constants';
+import {
+  SUBTABS,
+  TEST_BADGE_STYLES,
+  TEST_COLORS,
+  TEST_NAMES_FULL,
+  TEST_ORDER,
+} from '../../config/constants';
 import { fmtCoord } from '../../utils/format';
 import AssayDetailCard from './AssayDetailCard';
 import LithologyProfileChart from './LithologyProfileChart';
 import ExpandableChartCard from '../ui/ExpandableChartCard';
 import ScatterPlotChart from '../charts/ScatterPlotChart';
+
+const SUBTAB_ICONS: Record<string, typeof LayoutList> = {
+  Resumen: LayoutList,
+  'Litología': Layers,
+  Ensayos: FlaskConical,
+  'Gráficos': LineChart,
+};
 
 const PAGE_SIZE = 8;
 
@@ -140,18 +162,24 @@ export default function DrillholePanel() {
       <div className="flex flex-wrap gap-1 px-3 py-2 border-b border-navy-800 bg-navy-900">
         {SUBTABS.map((tab) => {
           const active = activeSubtab === tab;
+          const TabIcon = SUBTAB_ICONS[tab] || LayoutList;
           return (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveSubtab(tab)}
-              className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold border transition-colors ${
                 active
-                  ? 'bg-[var(--accent)] text-white shadow-sm'
-                  : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
+                  ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
+                  : 'border-transparent text-slate-300 hover:text-slate-100 hover:bg-navy-850'
               }`}
             >
-              {tab}
+              <TabIcon
+                size={13}
+                aria-hidden="true"
+                className={active ? 'text-[var(--active-text)]' : 'text-[#006AE6] dark:text-[#38BDF8]'}
+              />
+              <span>{tab}</span>
             </button>
           );
         })}
@@ -176,7 +204,7 @@ export default function DrillholePanel() {
                   onClick={() => setSelectedTestType('ALL')}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                     selectedTestType === 'ALL'
-                      ? 'bg-[var(--accent)] border-[var(--accent)] text-white shadow-sm'
+                      ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
                       : 'border-navy-800 bg-navy-900 text-slate-200 hover:border-[var(--accent)]'
                   }`}
                 >
@@ -184,7 +212,7 @@ export default function DrillholePanel() {
                   <span
                     className={`rounded px-1.5 py-0.2 font-mono text-[10px] tabular-nums ${
                       selectedTestType === 'ALL'
-                        ? 'bg-black/25 text-white'
+                        ? 'bg-black/20 dark:bg-sky-400/20 text-[var(--active-text)]'
                         : 'bg-navy-850 text-slate-100'
                     }`}
                   >
@@ -206,7 +234,7 @@ export default function DrillholePanel() {
                       onClick={() => setSelectedTestType(code)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold transition-colors ${
                         isAct
-                          ? 'bg-[var(--accent)] border-[var(--accent)] text-white shadow-sm'
+                          ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
                           : disabled
                           ? 'border-navy-800 bg-navy-900/50 text-slate-400 opacity-50 cursor-not-allowed'
                           : 'border-navy-800 bg-navy-900 text-slate-100 hover:border-[var(--accent)]'
@@ -216,7 +244,7 @@ export default function DrillholePanel() {
                       <span>{code}</span>
                       <span
                         className={`rounded px-1 py-0.2 font-mono text-[10px] tabular-nums ${
-                          isAct ? 'bg-black/25 text-white' : 'bg-navy-850 text-slate-200'
+                          isAct ? 'bg-black/20 dark:bg-sky-400/20 text-[var(--active-text)]' : 'bg-navy-850 text-slate-200'
                         }`}
                       >
                         {cnt}
@@ -228,10 +256,10 @@ export default function DrillholePanel() {
             </div>
 
             {/* Split: Assays List + Litho Profile */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-stretch">
               {/* List Col */}
-              <div className="xl:col-span-5 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="xl:col-span-5 flex flex-col gap-1.5 min-h-[296px]">
+                <div className="flex items-center justify-between gap-2 shrink-0">
                   <span className="text-[11px] font-bold text-slate-200 tabular-nums">
                     {selectedTestType === 'ALL'
                       ? `Muestras (${filteredAssays.length})`
@@ -241,14 +269,19 @@ export default function DrillholePanel() {
                     type="button"
                     disabled={!activeAssayObj}
                     onClick={clearSelectedAssay}
-                    className="inline-flex items-center gap-1 rounded-md border border-navy-800 bg-navy-900 px-2 py-0.5 text-[10.5px] font-bold text-[var(--accent-text)] hover:border-[var(--accent)] disabled:opacity-45 disabled:cursor-not-allowed"
+                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-bold transition-colors ${
+                      activeAssayObj
+                        ? 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-[var(--accent)] shadow-sm'
+                        : 'border-navy-800 bg-navy-900 text-slate-400 opacity-55 cursor-not-allowed'
+                    }`}
                   >
                     <RotateCcw size={11} />
                     <span>Taladro completo</span>
                   </button>
                 </div>
 
-                <div className="max-h-[268px] overflow-y-auto space-y-1 pr-0.5 custom-scrollbar">
+                <div className="relative flex-1 min-h-[268px]">
+                  <div className="xl:absolute xl:inset-0 max-h-[268px] xl:max-h-none overflow-y-auto space-y-1 pr-0.5 custom-scrollbar">
                   {filteredAssays.length === 0 ? (
                     <div className="rounded-lg border border-navy-800 bg-navy-900/50 p-4 text-center text-xs text-slate-400">
                       Sin ensayos para este filtro.
@@ -258,7 +291,7 @@ export default function DrillholePanel() {
                       const isSel =
                         activeAssayObj?.assay_key === it.assay_key &&
                         activeAssayObj?.test_code === it.test_code;
-                      const col = TEST_COLORS[it.test_code] || '#1D4ED8';
+                      const badge = TEST_BADGE_STYLES[it.test_code] || { bg: '#006AE6', text: '#FFFFFF' };
                       const depthTxt =
                         it.from_m !== null && it.to_m !== null
                           ? `${it.from_m.toFixed(2)}–${it.to_m.toFixed(2)} m`
@@ -277,8 +310,8 @@ export default function DrillholePanel() {
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="flex items-center gap-1.5 min-w-0">
                               <span
-                                className="rounded px-1.5 py-0.2 text-[9.5px] font-black text-white shrink-0"
-                                style={{ backgroundColor: col }}
+                                className="rounded px-1.5 py-0.2 text-[9.5px] font-black shrink-0"
+                                style={{ backgroundColor: badge.bg, color: badge.text }}
                               >
                                 {it.test_code}
                               </span>
@@ -302,6 +335,7 @@ export default function DrillholePanel() {
                       );
                     })
                   )}
+                  </div>
                 </div>
               </div>
 
@@ -381,7 +415,7 @@ export default function DrillholePanel() {
                           <td className="py-1.5 px-2.5 text-slate-100">{r.TO ?? '—'}</td>
                           <td className="py-1.5 px-2.5">
                             <span
-                              className="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold border"
+                              className="lito-chip inline-block rounded px-1.5 py-0.5 text-[10px] font-bold border"
                               style={{
                                 backgroundColor: r.meta.bg,
                                 color: r.meta.text,

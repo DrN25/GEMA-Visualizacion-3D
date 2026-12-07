@@ -263,7 +263,7 @@ export default function DataUploadView() {
               <span
                 key={info.combo_key}
                 title={info.group}
-                className="rounded px-2 py-0.5 text-[10.5px] font-bold border"
+                className="lito-chip rounded px-2 py-0.5 text-[10.5px] font-bold border"
                 style={{
                   backgroundColor: info.bg,
                   color: info.text,

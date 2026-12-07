@@ -224,7 +224,7 @@ export default function Viewer3DCard() {
               }}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                 pickerOpen
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                  ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)]'
                   : 'border-navy-800 bg-navy-950 text-slate-100 hover:border-[var(--accent)]'
               }`}
               title="Buscar y enfocar sondaje por nombre"
@@ -252,7 +252,7 @@ export default function Viewer3DCard() {
                 title={title}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                   activePreset === mode
-                    ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                    ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)]'
                     : 'bg-navy-950 border-navy-800 text-slate-200 hover:border-[var(--accent)]'
                 }`}
               >
@@ -390,7 +390,7 @@ export default function Viewer3DCard() {
                 viewBox="0 0 26 26"
                 className="transition-transform duration-75"
               >
-                <polygon points="13,2 17,13 13,11 9,13" fill="#0B6BCB" />
+                <polygon points="13,2 17,13 13,11 9,13" fill="#006AE6" />
                 <polygon points="13,24 17,13 13,15 9,13" fill="#64748B" />
                 <circle cx="13" cy="13" r="1.6" fill="#FFFFFF" stroke="#0F2942" strokeWidth="1" />
               </svg>

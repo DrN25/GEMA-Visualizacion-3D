@@ -66,7 +66,7 @@ export default function UcsBoxplotChart({
   const hovered = hoverState !== null ? items[hoverState.idx] : null;
 
   return (
-    <div className="relative w-full select-none" onMouseLeave={() => setHoverState(null)}>
+    <div className="lito-chart-surface relative w-full select-none" onMouseLeave={() => setHoverState(null)}>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height }} onMouseLeave={() => setHoverState(null)}>
         {[0, 0.25, 0.5, 0.75, 1].map((f, i) => {
           const val = yMax * (1 - f);
