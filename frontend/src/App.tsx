@@ -33,7 +33,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => void initApp()}
-                className="rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] px-3 py-1.5 font-bold text-white shadow-sm"
+                className="rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3 py-1.5 font-bold text-white shadow-sm"
               >
                 Reintentar
               </button>
@@ -43,9 +43,9 @@ export default function App() {
           {isLoadingProject && (
             <div
               role="status"
-              className="flex items-center gap-2 rounded-xl border border-[#1D4ED8]/35 bg-[#EFF6FF] px-3.5 py-2 text-xs font-bold text-[#0F2942] dark:border-sky-500/35 dark:bg-[#0B1F3A] dark:text-sky-100"
+              className="flex items-center gap-2 rounded-xl border border-[#0B6BCB]/30 bg-[#E8F3FC] px-3.5 py-2 text-xs font-bold text-[#0F2942] dark:border-[#1E293B] dark:bg-[#090F1D] dark:text-[#E2E8F0]"
             >
-              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#1D4ED8] dark:border-sky-400 border-t-transparent animate-spin shrink-0" />
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent)] dark:border-[#7DD3FC] border-t-transparent animate-spin shrink-0" />
               <span>Actualizando proyecto y datos desde el servidor...</span>
             </div>
           )}

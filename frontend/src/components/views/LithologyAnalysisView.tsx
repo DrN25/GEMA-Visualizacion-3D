@@ -129,7 +129,7 @@ export default function LithologyAnalysisView() {
                 setPage(1);
               }}
               placeholder="Buscar combinación o familia..."
-              className="rounded-lg border border-navy-800 bg-navy-950 pl-8 pr-3 py-1 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none"
+              className="rounded-lg border border-navy-800 bg-navy-950 pl-8 pr-3 py-1 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function LithologyAnalysisView() {
                   </td>
                   <td className="py-2 px-3 text-slate-200">{r.familia}</td>
                   <td className="py-2 px-3 text-right font-bold text-slate-100">{r.n}</td>
-                  <td className="py-2 px-3 text-right font-bold text-[#1E40AF] dark:text-sky-300">
+                  <td className="py-2 px-3 text-right font-bold text-[var(--accent-text)]">
                     {r.prom.toFixed(2)}
                   </td>
                   <td className="py-2 px-3 text-right text-slate-300">{r.std.toFixed(2)}</td>

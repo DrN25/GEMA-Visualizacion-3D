@@ -43,11 +43,10 @@ export default function ExpandableChartCard({
               type="button"
               onClick={() => setOpen(true)}
               aria-label={`Ampliar ${title} en pantalla completa`}
-              title="Ampliar gráfico en pantalla completa"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] hover:bg-[#1E40AF] px-2 py-1 text-[10.5px] font-bold text-white shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+              title="Ver en pantalla completa"
+              className="w-7 h-7 grid place-items-center rounded-lg border border-navy-800 bg-navy-950 text-slate-200 hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
-              <Maximize2 size={11} aria-hidden="true" />
-              <span className="hidden sm:inline">Ampliar</span>
+              <Maximize2 size={14} aria-hidden="true" />
             </button>
           </div>
         </div>

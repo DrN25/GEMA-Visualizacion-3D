@@ -27,21 +27,21 @@ export default function SidebarProjectControls() {
   }, [availHoles, holeFilter]);
 
   return (
-    <div className="mt-auto mx-3 mb-3 p-3 rounded-xl bg-[#091C32] border border-[#2B4F7A] space-y-2.5 shadow-inner shrink-0">
+    <div className="mt-auto mx-3 mb-3 p-3 rounded-xl bg-[#0A1E33] dark:bg-[#090F1D] border border-[#1E3E60] dark:border-[#1E293B] space-y-2.5 shrink-0">
       {/* Origen de Datos */}
       <div className="space-y-1.5">
         <span className="block text-[#CBD5E1] font-bold uppercase tracking-wider text-[10px]">
           Origen de Datos
         </span>
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#051120] p-1 border border-[#1E3A5F]">
+        <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#061424] dark:bg-[#02040A] p-1 border border-[#1D3E5E] dark:border-[#1E293B]">
           <button
             type="button"
             disabled={isLoadingProject}
             onClick={() => void setSourceMode('sql')}
-            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA] ${
+            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
               sourceMode === 'sql'
-                ? 'bg-[#1D4ED8] text-white shadow-sm'
-                : 'text-[#E2E8F0] hover:bg-[#132F52]'
+                ? 'bg-[var(--accent)] text-white shadow-sm'
+                : 'text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
             }`}
           >
             <Database size={12} aria-hidden="true" />
@@ -51,10 +51,10 @@ export default function SidebarProjectControls() {
             type="button"
             disabled={isLoadingProject}
             onClick={() => void setSourceMode('excel')}
-            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA] ${
+            className={`flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
               sourceMode === 'excel'
-                ? 'bg-[#1D4ED8] text-white shadow-sm'
-                : 'text-[#E2E8F0] hover:bg-[#132F52]'
+                ? 'bg-[var(--accent)] text-white shadow-sm'
+                : 'text-[#E2E8F0] hover:bg-[#143354] dark:hover:bg-[#0F172A]'
             }`}
           >
             <FileSpreadsheet size={12} aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function SidebarProjectControls() {
               onClick={() => void reloadSql()}
               title="Recargar datos del proyecto actual desde SQL Server"
               aria-label="Recargar datos desde SQL Server"
-              className="inline-flex items-center gap-1 rounded-md border border-[#60A5FA]/70 bg-[#1D4ED8] hover:bg-[#2563EB] px-2.5 py-0.5 text-[10.5px] font-bold text-white shadow-sm disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-2.5 py-0.5 text-[10.5px] font-bold text-white shadow-sm disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               <RefreshCw size={11} className={isLoadingProject ? 'animate-spin' : ''} aria-hidden="true" />
               <span>BD</span>
@@ -95,10 +95,10 @@ export default function SidebarProjectControls() {
           value={project}
           disabled={isLoadingProject}
           onChange={(e) => void setProject(e.target.value as ProjectName)}
-          className="w-full rounded-lg border border-[#64748B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0F172A] dark:bg-[#0D1E36] dark:text-[#F1F5F9] dark:border-[#3B6496] shadow-sm focus:border-[#3B82F6] focus:outline-none"
+          className="w-full rounded-lg border border-[#476B8E] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0F172A] dark:bg-[#02040A] dark:text-[#F1F5F9] dark:border-[#1E293B] shadow-sm focus:border-[#38BDF8] focus:outline-none"
         >
           {PROJECTS.map((p) => (
-            <option key={p} value={p} className="bg-white text-[#0F172A] dark:bg-[#0D1E36] dark:text-[#F1F5F9]">
+            <option key={p} value={p} className="bg-white text-[#0F172A] dark:bg-[#090F1D] dark:text-[#F1F5F9]">
               {p}
             </option>
           ))}
@@ -112,7 +112,9 @@ export default function SidebarProjectControls() {
           className="flex items-center justify-between text-[#CBD5E1] font-bold uppercase tracking-wider text-[10px]"
         >
           <span>Sondaje Activo</span>
-          <span className="font-mono text-[10px] text-[#BFDBFE] tabular-nums">{availHoles.length}</span>
+          <span className="font-mono text-[10px] text-[#7DD3FC] font-extrabold tabular-nums">
+            {availHoles.length}
+          </span>
         </label>
         <div className="relative">
           <Search
@@ -126,7 +128,7 @@ export default function SidebarProjectControls() {
             onChange={(e) => setHoleFilter(e.target.value)}
             placeholder="Filtrar taladro..."
             aria-label="Filtrar lista de sondajes"
-            className="w-full rounded-md border border-[#64748B] bg-white pl-7 pr-2 py-1 text-[11px] font-medium text-[#0F172A] placeholder:text-[#475569] dark:bg-[#0D1E36] dark:text-[#F1F5F9] dark:border-[#3B6496] dark:placeholder:text-[#94A3B8] focus:border-[#3B82F6] focus:outline-none"
+            className="w-full rounded-md border border-[#476B8E] bg-white pl-7 pr-2 py-1 text-[11px] font-medium text-[#0F172A] placeholder:text-[#475569] dark:bg-[#02040A] dark:text-[#F1F5F9] dark:border-[#1E293B] dark:placeholder:text-[#94A3B8] focus:border-[#38BDF8] focus:outline-none"
           />
         </div>
         <select
@@ -134,16 +136,16 @@ export default function SidebarProjectControls() {
           value={selectedHole}
           disabled={availHoles.length === 0}
           onChange={(e) => void selectHole(e.target.value)}
-          className="w-full rounded-lg border border-[#64748B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0F172A] dark:bg-[#0D1E36] dark:text-[#F1F5F9] dark:border-[#3B6496] shadow-sm focus:border-[#3B82F6] focus:outline-none tabular-nums"
+          className="w-full rounded-lg border border-[#476B8E] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0F172A] dark:bg-[#02040A] dark:text-[#F1F5F9] dark:border-[#1E293B] shadow-sm focus:border-[#38BDF8] focus:outline-none tabular-nums"
         >
           {filteredHoles.length > 0 ? (
             filteredHoles.map((h) => (
-              <option key={h} value={h} className="bg-white text-[#0F172A] dark:bg-[#0D1E36] dark:text-[#F1F5F9]">
+              <option key={h} value={h} className="bg-white text-[#0F172A] dark:bg-[#090F1D] dark:text-[#F1F5F9]">
                 {h}
               </option>
             ))
           ) : (
-            <option value={selectedHole || ''} className="bg-white text-[#0F172A] dark:bg-[#0D1E36] dark:text-[#F1F5F9]">
+            <option value={selectedHole || ''} className="bg-white text-[#0F172A] dark:bg-[#090F1D] dark:text-[#F1F5F9]">
               {availHoles.length === 0 ? 'Sin sondajes disponibles' : 'Sin coincidencias'}
             </option>
           )}

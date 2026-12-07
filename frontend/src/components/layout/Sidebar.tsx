@@ -34,7 +34,7 @@ export default function Sidebar() {
       {!isSidebarCollapsed && (
         <div
           onClick={toggleSidebar}
-          className="fixed inset-0 bg-[#071324]/70 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-[#02040A]/75 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"
           aria-hidden="true"
         />
       )}
@@ -49,14 +49,14 @@ export default function Sidebar() {
       >
         <div className="w-64 flex flex-col h-full shrink-0">
           {/* Header */}
-          <div className="p-4 border-b border-[#1E3A5F] flex items-center justify-between gap-2 shrink-0">
+          <div className="p-4 border-b border-[#1D3E5E] dark:border-[#1E293B] flex items-center justify-between gap-2 shrink-0">
             <BrandLogo onClick={() => handleNav('inicio')} />
 
             <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-lg bg-[#163659] hover:bg-[#1E4775] border border-[#3B6496] text-white transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA]"
+                className="p-2 rounded-lg bg-[#163656] hover:bg-[#1E4770] text-white dark:bg-[#0F172A] dark:hover:bg-[#1E293B] border border-[#285178] dark:border-[#1E293B] transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
                 title={`Cambiar a modo ${darkMode ? 'claro' : 'oscuro'}`}
                 aria-label={`Cambiar a modo ${darkMode ? 'claro' : 'oscuro'}`}
               >
@@ -66,7 +66,7 @@ export default function Sidebar() {
               <button
                 type="button"
                 onClick={toggleSidebar}
-                className="p-2 rounded-lg text-white hover:bg-[#163659] md:hidden transition-colors"
+                className="p-2 rounded-lg text-white hover:bg-[#163656] dark:hover:bg-[#0F172A] md:hidden transition-colors"
                 title="Cerrar menú"
                 aria-label="Cerrar menú"
               >
@@ -81,7 +81,7 @@ export default function Sidebar() {
               {NAV_GROUPS.map(({ category, items }) => (
                 <div key={category} className="space-y-1">
                   <h3 className="text-[10px] font-black text-[#CBD5E1] uppercase tracking-widest px-3 mb-1 flex items-center gap-1.5">
-                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                     {category}
                   </h3>
 
@@ -93,20 +93,20 @@ export default function Sidebar() {
                         type="button"
                         onClick={() => handleNav(id)}
                         aria-current={active ? 'page' : undefined}
-                        className={`relative flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA] ${
+                        className={`relative flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
                           active
-                            ? 'bg-[#1D4ED8] text-white font-bold shadow-sm'
-                            : 'text-[#E2E8F0] hover:bg-[#163659] hover:text-white font-semibold'
+                            ? 'bg-[var(--accent)] text-white font-bold shadow-sm'
+                            : 'text-[#E2E8F0] hover:bg-[#163656] dark:hover:bg-[#0F172A] hover:text-white font-semibold'
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={`shrink-0 ${active ? 'text-white' : 'text-[#93C5FD]'}`}
+                          className={`shrink-0 ${active ? 'text-white' : 'text-[#7DD3FC]'}`}
                           aria-hidden="true"
                         />
                         <span className="truncate leading-tight tracking-wide">{label}</span>
                         {active && (
-                          <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-1 rounded-l-md bg-[#93C5FD]" />
+                          <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-1 rounded-l-md bg-[#7DD3FC]" />
                         )}
                       </button>
                     );
@@ -114,10 +114,10 @@ export default function Sidebar() {
                 </div>
               ))}
 
-              {/* External Link: Registro de Ensayos Especiales (Sin Reportes) */}
+              {/* Enlace externo: Registro de Ensayos Especiales (Sin Reportes) */}
               <div className="space-y-1">
                 <h3 className="text-[10px] font-black text-[#CBD5E1] uppercase tracking-widest px-3 mb-1 flex items-center gap-1.5">
-                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   SISTEMAS GEMA
                 </h3>
                 <a
@@ -125,13 +125,13 @@ export default function Sidebar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`Ir a Registro de Ensayos Especiales (${ENSAYOS_ESPECIALES_URL})`}
-                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#3B6496] bg-[#163659] hover:bg-[#1E4775] px-2.5 py-2 text-[11px] font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA]"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#285178] dark:border-[#1E293B] bg-[#163656] hover:bg-[#1E4770] dark:bg-[#0B1528] dark:hover:bg-[#13223D] px-2.5 py-2 text-[11px] font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    <FlaskConical size={15} className="shrink-0 text-[#93C5FD]" aria-hidden="true" />
+                    <FlaskConical size={15} className="shrink-0 text-[#7DD3FC]" aria-hidden="true" />
                     <span className="leading-tight">Registro de Ensayos Especiales</span>
                   </span>
-                  <ExternalLink size={12} className="shrink-0 text-[#BFDBFE]" aria-hidden="true" />
+                  <ExternalLink size={12} className="shrink-0 text-[#CBD5E1]" aria-hidden="true" />
                 </a>
               </div>
             </nav>
@@ -141,7 +141,7 @@ export default function Sidebar() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="px-3 py-2.5 border-t border-[#1E3A5F] text-[10px] text-[#CBD5E1] text-center font-bold uppercase tracking-wider shrink-0">
+          <div className="px-3 py-2.5 border-t border-[#1D3E5E] dark:border-[#1E293B] text-[10px] text-[#CBD5E1] text-center font-bold uppercase tracking-wider shrink-0">
             Ensayos · Visualización 3D &copy; 2026
           </div>
         </div>

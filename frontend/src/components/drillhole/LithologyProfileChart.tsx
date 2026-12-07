@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Maximize2 } from 'lucide-react';
 import { TEST_COLORS } from '../../config/constants';
 import type { HoleDetailPayload, LithoMeta, LogicalAssay, StructureItem } from '../../types/geomechanics';
 import { computeAlphaHalfDz, computeZoomProfileData } from '../../utils/lithologyProfile';
 import ChartModal from '../ui/ChartModal';
+import FloatingTooltip from '../ui/FloatingTooltip';
 
 interface Props {
   detail: HoleDetailPayload;
@@ -28,7 +29,28 @@ function ProfileColumnSvg({
   height?: number;
   onStatsComputed?: (info: { nTramo: number; nMuestra: number }) => void;
 }) {
-  const [hoverInfo, setHoverInfo] = useState<{ x: number; y: number; lines: string[] } | null>(null);
+  const [hoverInfo, setHoverInfo] = useState<{
+    clientX: number;
+    clientY: number;
+    lines: string[];
+    borderColor?: string;
+  } | null>(null);
+  const clearHover = () => setHoverInfo(null);
+
+  useEffect(() => {
+    setHoverInfo(null);
+  }, [detail.hole_id, selectedAssay?.assay_key, height]);
+
+  useEffect(() => {
+    if (!hoverInfo) return;
+    const hide = () => setHoverInfo(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('blur', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('blur', hide);
+    };
+  }, [hoverInfo]);
   const eohVal = detail.meta.eoh || 100;
   const isLarge = height >= 420;
   const W = isLarge ? 620 : 260;
@@ -140,16 +162,21 @@ function ProfileColumnSvg({
       aTo,
       lo,
       hi,
-      color: TEST_COLORS[selectedAssay.test_code] || '#1D4ED8',
+      color: TEST_COLORS[selectedAssay.test_code] || '#1E4E79',
     };
   }, [selectedAssay, zoomData]);
 
   return (
     <div
       className="relative rounded-lg border border-navy-800 bg-navy-900/50 p-1.5"
-      onMouseLeave={() => setHoverInfo(null)}
+      onMouseLeave={clearHover}
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" style={{ height }}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full overflow-visible"
+        style={{ height }}
+        onMouseLeave={clearHover}
+      >
         {yTicks.map((tv, idx) => {
           const y = toY(tv);
           return (
@@ -202,11 +229,10 @@ function ProfileColumnSvg({
               rx={2}
               className="cursor-pointer hover:opacity-90"
               onMouseMove={(ev) => {
-                const rect = ev.currentTarget.ownerSVGElement?.getBoundingClientRect();
-                if (!rect) return;
                 setHoverInfo({
-                  x: ev.clientX - rect.left + 8,
-                  y: ev.clientY - rect.top - 10,
+                  clientX: ev.clientX,
+                  clientY: ev.clientY,
+                  borderColor: sp.meta.border,
                   lines: [
                     sp.meta.display_text,
                     sp.meta.group,
@@ -214,6 +240,7 @@ function ProfileColumnSvg({
                   ],
                 });
               }}
+              onMouseLeave={clearHover}
             />
           );
         })}
@@ -223,7 +250,7 @@ function ProfileColumnSvg({
             if (it.mid_m === null) return null;
             const cy = toY(it.mid_m);
             const mx = colX + colW + 9;
-            const col = TEST_COLORS[it.test_code] || '#1D4ED8';
+            const col = TEST_COLORS[it.test_code] || '#1E4E79';
             return (
               <polygon
                 key={`${it.test_code}-${it.assay_key}`}
@@ -234,11 +261,10 @@ function ProfileColumnSvg({
                 className="cursor-pointer"
                 onClick={() => onSelectAssay?.(it)}
                 onMouseMove={(ev) => {
-                  const rect = ev.currentTarget.ownerSVGElement?.getBoundingClientRect();
-                  if (!rect) return;
                   setHoverInfo({
-                    x: Math.max(6, ev.clientX - rect.left - 140),
-                    y: ev.clientY - rect.top - 12,
+                    clientX: ev.clientX,
+                    clientY: ev.clientY,
+                    borderColor: col,
                     lines: [
                       `${it.test_code} · ${it.assay_key}`,
                       `Prof.: ${it.from_m ?? '—'}–${it.to_m ?? '—'} m`,
@@ -246,6 +272,7 @@ function ProfileColumnSvg({
                     ].filter(Boolean),
                   });
                 }}
+                onMouseLeave={clearHover}
               />
             );
           })}
@@ -296,14 +323,14 @@ function ProfileColumnSvg({
               key={`${st.s.depth_m}-${idx}`}
               className="cursor-pointer"
               onMouseMove={(ev) => {
-                const rect = ev.currentTarget.ownerSVGElement?.getBoundingClientRect();
-                if (!rect) return;
                 setHoverInfo({
-                  x: Math.max(6, ev.clientX - rect.left - 160),
-                  y: ev.clientY - rect.top - 10,
+                  clientX: ev.clientX,
+                  clientY: ev.clientY,
+                  borderColor: strokeCol,
                   lines: st.tooltipLines,
                 });
               }}
+              onMouseLeave={clearHover}
             >
               <line
                 x1={xLeft}
@@ -327,18 +354,18 @@ function ProfileColumnSvg({
         })}
       </svg>
 
-      {hoverInfo && (
-        <div
-          className="pointer-events-none absolute z-30 max-w-[235px] rounded-lg border border-navy-800 bg-navy-950/95 px-2.5 py-1.5 text-[10.5px] leading-snug text-slate-100 shadow-lg"
-          style={{ left: Math.max(4, hoverInfo.x), top: Math.max(4, hoverInfo.y) }}
-        >
-          {hoverInfo.lines.map((ln, idx) => (
-            <div key={idx} className={idx === 0 ? 'font-extrabold text-[#1D4ED8] dark:text-[#60A5FA]' : ''}>
-              {ln}
-            </div>
-          ))}
-        </div>
-      )}
+      <FloatingTooltip
+        visible={Boolean(hoverInfo)}
+        clientX={hoverInfo?.clientX ?? 0}
+        clientY={hoverInfo?.clientY ?? 0}
+        borderColor={hoverInfo?.borderColor}
+      >
+        {hoverInfo?.lines.map((ln, idx) => (
+          <div key={idx} className={idx === 0 ? 'font-extrabold text-[var(--accent-text)]' : ''}>
+            {ln}
+          </div>
+        ))}
+      </FloatingTooltip>
     </div>
   );
 }
@@ -430,12 +457,11 @@ export default function LithologyProfileChart({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            title="Ampliar perfil litológico en pantalla completa"
+            title="Ver perfil litológico en pantalla completa"
             aria-label="Ampliar perfil litológico"
-            className="inline-flex items-center gap-1 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm"
+            className="w-7 h-7 grid place-items-center rounded-lg border border-navy-800 bg-navy-950 text-slate-200 hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
           >
-            <Maximize2 size={10} />
-            <span>Ampliar</span>
+            <Maximize2 size={13} aria-hidden="true" />
           </button>
         </div>
       </div>

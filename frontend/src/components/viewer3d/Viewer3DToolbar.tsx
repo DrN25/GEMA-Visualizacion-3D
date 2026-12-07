@@ -49,9 +49,9 @@ export default function Viewer3DToolbar({
   onShowTopoChange,
 }: Props) {
   const baseBtnCls =
-    'w-8 h-8 rounded-lg border border-navy-800 bg-navy-950/95 text-slate-200 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8]';
+    'w-8 h-8 rounded-lg border border-navy-800 bg-navy-950/95 text-slate-200 hover:border-[var(--accent)] hover:text-[var(--accent-text)] flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]';
   const activeBtnCls =
-    'w-8 h-8 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] text-white flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8]';
+    'w-8 h-8 rounded-lg border border-[var(--accent)] bg-[var(--accent)] text-white flex items-center justify-center shadow-md backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]';
 
   return (
     <>
@@ -124,7 +124,7 @@ export default function Viewer3DToolbar({
           <div>
             <div className="flex justify-between text-[11px] font-semibold text-slate-300 mb-1">
               <span>Grosor de sondajes</span>
-              <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
+              <span className="font-mono font-bold text-[var(--accent-text)] tabular-nums">
                 {radiusScale.toFixed(1)}x
               </span>
             </div>
@@ -135,14 +135,14 @@ export default function Viewer3DToolbar({
               step={0.1}
               value={radiusScale}
               onChange={(e) => onRadiusChange(parseFloat(e.target.value) || 1.0)}
-              className="w-full accent-[#1D4ED8]"
+              className="w-full accent-[#0B6BCB]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-[11px] font-semibold text-slate-300 mb-1">
               <span>Altura de discos (ensayos)</span>
-              <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
+              <span className="font-mono font-bold text-[var(--accent-text)] tabular-nums">
                 {ringHeightScale.toFixed(1)}x
               </span>
             </div>
@@ -153,14 +153,14 @@ export default function Viewer3DToolbar({
               step={0.1}
               value={ringHeightScale}
               onChange={(e) => onRingHeightChange(parseFloat(e.target.value) || 0.7)}
-              className="w-full accent-[#1D4ED8]"
+              className="w-full accent-[#0B6BCB]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-[11px] font-semibold text-slate-300 mb-1">
               <span>Exageración vertical (Z)</span>
-              <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
+              <span className="font-mono font-bold text-[var(--accent-text)] tabular-nums">
                 {exagY.toFixed(2).replace(/\.00$/, '.0')}x
               </span>
             </div>
@@ -171,7 +171,7 @@ export default function Viewer3DToolbar({
               step={0.25}
               value={exagY}
               onChange={(e) => onExagChange(parseFloat(e.target.value) || 1.0)}
-              className="w-full accent-[#1D4ED8]"
+              className="w-full accent-[#0B6BCB]"
             />
           </div>
 
@@ -191,7 +191,7 @@ export default function Viewer3DToolbar({
                   onClick={() => onLabelModeChange(m)}
                   className={`rounded-md py-1 text-[11px] font-bold transition-colors ${
                     labelMode === m
-                      ? 'bg-[#1D4ED8] text-white'
+                      ? 'bg-[var(--accent)] text-white'
                       : 'text-slate-300 hover:bg-navy-850'
                   }`}
                 >
@@ -207,7 +207,7 @@ export default function Viewer3DToolbar({
                 type="checkbox"
                 checked={showRings}
                 onChange={(e) => onShowRingsChange(e.target.checked)}
-                className="rounded accent-[#1D4ED8]"
+                className="rounded accent-[#0B6BCB]"
               />
               <span>Discos de ensayos especiales</span>
             </label>
@@ -216,7 +216,7 @@ export default function Viewer3DToolbar({
                 type="checkbox"
                 checked={showTopo}
                 onChange={(e) => onShowTopoChange(e.target.checked)}
-                className="rounded accent-[#1D4ED8]"
+                className="rounded accent-[#0B6BCB]"
               />
               <span>Superficie topográfica</span>
             </label>

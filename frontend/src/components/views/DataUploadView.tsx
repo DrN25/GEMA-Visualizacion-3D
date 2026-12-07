@@ -43,7 +43,7 @@ export default function DataUploadView() {
       ? 'border-amber-700/40 bg-amber-50 text-amber-950 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-200'
       : uploadFeedback?.level === 'danger'
       ? 'border-rose-700/40 bg-rose-50 text-rose-950 dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-200'
-      : 'border-[#1D4ED8]/40 bg-[#EFF6FF] text-[#0F2942] dark:border-sky-500/40 dark:bg-sky-950/60 dark:text-sky-100';
+      : 'border-[#0B6BCB]/30 bg-[#E8F3FC] text-[#0F2942] dark:border-[#1E293B] dark:bg-[#090F1D] dark:text-[#E2E8F0]';
 
   return (
     <div className="space-y-4 view-dashboard text-left">
@@ -79,14 +79,14 @@ export default function DataUploadView() {
       </div>
 
       {/* Mode Banner */}
-      <div className="rounded-xl border border-[#1D4ED8]/35 bg-[#EFF6FF] dark:border-sky-500/35 dark:bg-[#0B1F3A] px-4 py-2.5 text-xs flex flex-wrap items-center gap-2">
-        <span className="font-black text-[#0F2942] dark:text-sky-200">
+      <div className="rounded-xl border border-[#0B6BCB]/30 bg-[#E8F3FC] dark:border-[#1E293B] dark:bg-[#090F1D] px-4 py-2.5 text-xs flex flex-wrap items-center gap-2">
+        <span className="font-black text-[#0F2942] dark:text-[#E2E8F0]">
           {sourceMode === 'sql' ? 'BD del Sistema (SQL Server)' : 'Archivos Excel / CSV locales'}
         </span>
         <span className="text-slate-200">· Proyecto activo: <b>{project}</b></span>
         {isUploading && (
-          <span className="ml-auto inline-flex items-center gap-1.5 font-bold text-[#1E40AF] dark:text-sky-300">
-            <span className="w-3 h-3 rounded-full border-2 border-[#1D4ED8] dark:border-sky-400 border-t-transparent animate-spin" />
+          <span className="ml-auto inline-flex items-center gap-1.5 font-bold text-[var(--accent-text)]">
+            <span className="w-3 h-3 rounded-full border-2 border-[var(--accent)] dark:border-[#7DD3FC] border-t-transparent animate-spin" />
             Procesando archivo...
           </span>
         )}
@@ -114,8 +114,8 @@ export default function DataUploadView() {
         }}
         className={`rounded-xl border-2 border-dashed px-4 py-5 text-center cursor-pointer transition-colors ${
           dragActive
-            ? 'border-[#1D4ED8] bg-[#EFF6FF] dark:bg-[#132744]'
-            : 'border-navy-800 bg-navy-950 hover:border-[#1D4ED8]'
+            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+            : 'border-navy-800 bg-navy-950 hover:border-[var(--accent)]'
         }`}
       >
         <input
@@ -131,9 +131,9 @@ export default function DataUploadView() {
           }}
         />
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-200">
-          <UploadCloud size={18} className="text-[#1D4ED8] dark:text-sky-400" />
+          <UploadCloud size={18} className="text-[var(--accent-text)]" />
           <span>Arrastrar archivos .xlsx / .csv / .dxf aquí o</span>
-          <span className="font-bold text-[#1E40AF] dark:text-sky-300 underline">seleccionar archivos</span>
+          <span className="font-bold text-[var(--accent-text)] underline">seleccionar archivos</span>
           <span className="text-slate-400">(detección automática)</span>
         </div>
       </div>
@@ -170,7 +170,7 @@ export default function DataUploadView() {
                     : r.status === 'memory'
                     ? 'text-emerald-800 dark:text-emerald-300'
                     : r.status === 'sql'
-                    ? 'text-[#1E40AF] dark:text-sky-300'
+                    ? 'text-[var(--accent-text)]'
                     : 'text-indigo-800 dark:text-indigo-300';
 
                 return (
@@ -228,7 +228,7 @@ export default function DataUploadView() {
                           onClick={() =>
                             isTopo ? dxfInputRef.current?.click() : tableInputRefs.current[r.key]?.click()
                           }
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm disabled:opacity-50"
                         >
                           <UploadCloud size={12} />
                           <span>Cargar</span>

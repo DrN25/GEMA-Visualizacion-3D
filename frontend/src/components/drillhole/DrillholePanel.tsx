@@ -99,17 +99,17 @@ export default function DrillholePanel() {
       className="surface-card rounded-xl flex flex-col overflow-hidden"
     >
       {/* Cabecera azul marino corporativa */}
-      <div className="bg-[#0F2942] px-4 py-3 text-white space-y-1.5 border-b border-[#1E3A5F]">
+      <div className="bg-[#0F2942] dark:bg-[#0B1426] px-4 py-3 text-white space-y-1.5 border-b border-navy-800">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 min-w-0">
             <h3 className="text-sm font-black tracking-wide truncate text-white">
               Taladro: {detail?.hole_id || selectedHole || '—'}
             </h3>
             {isLoadingHole && (
-              <span className="w-3.5 h-3.5 rounded-full border-2 border-sky-300 border-t-transparent animate-spin shrink-0" />
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#7DD3FC] border-t-transparent animate-spin shrink-0" />
             )}
           </div>
-          <span className="rounded-md bg-[#1D4ED8] border border-sky-300/40 px-2 py-0.5 text-[10.5px] font-extrabold text-white uppercase">
+          <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10.5px] font-extrabold text-white uppercase">
             {meta?.proyecto || 'Ferrobamba'}
           </span>
         </div>
@@ -147,7 +147,7 @@ export default function DrillholePanel() {
               onClick={() => setActiveSubtab(tab)}
               className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
                 active
-                  ? 'bg-[#0F2942] dark:bg-[#1D4ED8] text-white shadow-sm'
+                  ? 'bg-[var(--accent)] text-white shadow-sm'
                   : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
               }`}
             >
@@ -176,8 +176,8 @@ export default function DrillholePanel() {
                   onClick={() => setSelectedTestType('ALL')}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                     selectedTestType === 'ALL'
-                      ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white shadow-sm'
-                      : 'border-navy-800 bg-navy-900 text-slate-200 hover:border-[#1D4ED8]'
+                      ? 'bg-[var(--accent)] border-[var(--accent)] text-white shadow-sm'
+                      : 'border-navy-800 bg-navy-900 text-slate-200 hover:border-[var(--accent)]'
                   }`}
                 >
                   <span>Todos</span>
@@ -206,10 +206,10 @@ export default function DrillholePanel() {
                       onClick={() => setSelectedTestType(code)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold transition-colors ${
                         isAct
-                          ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white shadow-sm'
+                          ? 'bg-[var(--accent)] border-[var(--accent)] text-white shadow-sm'
                           : disabled
                           ? 'border-navy-800 bg-navy-900/50 text-slate-400 opacity-50 cursor-not-allowed'
-                          : 'border-navy-800 bg-navy-900 text-slate-100 hover:border-[#1D4ED8]'
+                          : 'border-navy-800 bg-navy-900 text-slate-100 hover:border-[var(--accent)]'
                       }`}
                     >
                       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dotCol }} />
@@ -241,7 +241,7 @@ export default function DrillholePanel() {
                     type="button"
                     disabled={!activeAssayObj}
                     onClick={clearSelectedAssay}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#1D4ED8]/40 bg-navy-900 px-2 py-0.5 text-[10.5px] font-bold text-[#1E40AF] dark:text-sky-300 hover:border-[#1D4ED8] disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 rounded-md border border-navy-800 bg-navy-900 px-2 py-0.5 text-[10.5px] font-bold text-[var(--accent-text)] hover:border-[var(--accent)] disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <RotateCcw size={11} />
                     <span>Taladro completo</span>
@@ -270,8 +270,8 @@ export default function DrillholePanel() {
                           onClick={() => void selectAssay(detail.hole_id, it.test_code, it.assay_key)}
                           className={`w-full rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
                             isSel
-                              ? 'border-[#1D4ED8] bg-[#EFF6FF] dark:bg-[#1E3A5F] shadow-sm'
-                              : 'border-navy-800 bg-navy-900/60 hover:border-[#1D4ED8]/60'
+                              ? 'border-[var(--accent)] bg-[var(--accent-soft)] shadow-sm'
+                              : 'border-navy-800 bg-navy-900/60 hover:border-[var(--accent)]/60'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1.5">
@@ -294,7 +294,7 @@ export default function DrillholePanel() {
                           </div>
                           <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-slate-400 tabular-nums">
                             <span>{depthTxt}</span>
-                            <span className="font-semibold text-[#1E40AF] dark:text-sky-300 truncate">
+                            <span className="font-semibold text-[var(--accent-text)] truncate">
                               {it.summary_metric || '—'}
                             </span>
                           </div>
@@ -351,7 +351,7 @@ export default function DrillholePanel() {
                     setLitoPage(1);
                   }}
                   placeholder="Filtrar litología..."
-                  className="rounded-lg border border-navy-800 bg-navy-950 pl-7 pr-2.5 py-1 text-[11px] text-slate-100 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none"
+                  className="rounded-lg border border-navy-800 bg-navy-950 pl-7 pr-2.5 py-1 text-[11px] text-slate-100 placeholder:text-slate-400 focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function DrillholePanel() {
                     setEnsPage(1);
                   }}
                   placeholder="Buscar muestra o tipo..."
-                  className="rounded-lg border border-navy-800 bg-navy-950 pl-7 pr-2.5 py-1 text-[11px] text-slate-100 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none"
+                  className="rounded-lg border border-navy-800 bg-navy-950 pl-7 pr-2.5 py-1 text-[11px] text-slate-100 placeholder:text-slate-400 focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>

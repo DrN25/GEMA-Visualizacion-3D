@@ -61,7 +61,7 @@ export default function BottomPanels() {
       <section className="surface-card rounded-xl overflow-hidden flex flex-col">
         <div className="px-4 py-2.5 border-b border-navy-800 bg-navy-900 flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-100">
           <span>Combinaciones UCS ({rows.length})</span>
-          <span className="text-[10px] font-bold text-[#1D4ED8] dark:text-[#93C5FD] normal-case">
+          <span className="text-[10px] font-bold text-[var(--accent-text)] normal-case">
             Clic para graficar
           </span>
         </div>
@@ -91,7 +91,7 @@ export default function BottomPanels() {
                       onClick={() => setSelectedLito(r.combo_key)}
                       className={`cursor-pointer transition-colors ${
                         isAct
-                          ? 'bg-[#DBEAFE] dark:bg-[#1D4ED8] text-[#0F172A] dark:text-white font-bold'
+                          ? 'bg-[var(--accent-soft)] dark:bg-[var(--accent)] text-[#0F172A] dark:text-white font-bold'
                           : 'hover:bg-navy-900/70 text-slate-200'
                       }`}
                     >

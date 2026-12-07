@@ -172,7 +172,7 @@ export class ThreeSceneEngine {
     const h = Math.max(refs.host.clientHeight || 500, 200);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(darkMode ? 0x060d1a : 0xf8fafc);
+    this.scene.background = new THREE.Color(darkMode ? 0x04070f : 0xf4f7fa);
 
     this.camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 100000);
     this.renderer = new THREE.WebGLRenderer({
@@ -259,7 +259,7 @@ export class ThreeSceneEngine {
   public setTheme(dark: boolean) {
     this.darkMode = dark;
     this._dimColor.setHex(dark ? 0x1e293b : 0xe2e8f0);
-    this.scene.background = new THREE.Color(dark ? 0x060d1a : 0xf8fafc);
+    this.scene.background = new THREE.Color(dark ? 0x04070f : 0xf4f7fa);
     if (this.data) {
       this.rebuildGrid();
       this.applyInstanceColors();
@@ -538,7 +538,7 @@ export class ThreeSceneEngine {
       gridSize,
       14,
       this.darkMode ? 0x26436e : 0xcbd5e1,
-      this.darkMode ? 0x162945 : 0xe2e8f0,
+      this.darkMode ? 0x162235 : 0xd8e2ec,
     );
     grid.position.set((b[0] + b[1]) * 0.5, minY - Math.max(span * 0.02, 5), (b[4] + b[5]) * 0.5);
     this.gridHelper = grid;
@@ -918,7 +918,7 @@ export class ThreeSceneEngine {
 
     if (idxList.length > 0) {
       const hlMat = new THREE.MeshBasicMaterial({
-        color: 0x1d4ed8,
+        color: 0x0b6bcb,
         transparent: true,
         opacity: 0.26,
         depthWrite: false,
@@ -950,7 +950,7 @@ export class ThreeSceneEngine {
 
     const c = d.holes[hIdx].collar;
     const collarGeo = new THREE.TorusGeometry(baseR * 1.85, baseR * 0.22, 8, 20);
-    const collarMat = new THREE.MeshBasicMaterial({ color: 0x1d4ed8 });
+    const collarMat = new THREE.MeshBasicMaterial({ color: 0x0b6bcb });
     const collarRing = new THREE.Mesh(collarGeo, collarMat);
     collarRing.position.set(c[0], c[1], c[2]);
     collarRing.rotation.x = Math.PI * 0.5;
@@ -1193,7 +1193,7 @@ export class ThreeSceneEngine {
     const rPt = Math.max((this.data?.default_radius || 3) * this.radiusScale * 1.1, 1.5);
     const sph = new THREE.Mesh(
       new THREE.SphereGeometry(rPt, 12, 10),
-      new THREE.MeshBasicMaterial({ color: 0x1d4ed8 }),
+      new THREE.MeshBasicMaterial({ color: 0x0b6bcb }),
     );
     sph.position.copy(localPt);
     this.measureGroup.add(sph);
@@ -1201,7 +1201,7 @@ export class ThreeSceneEngine {
     if (this.measurePoints.length === 2) {
       const [a, b] = this.measurePoints;
       const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x1d4ed8 });
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x0b6bcb });
       this.measureGroup.add(new THREE.Line(lineGeo, lineMat));
 
       const dx = b.x - a.x;

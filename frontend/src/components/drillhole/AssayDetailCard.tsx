@@ -115,7 +115,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
             {fmtNum(assay.from_m)} – {fmtNum(assay.to_m)} m
           </span>
           {(tc === 'CD' || tc === 'TX' || assay.n_stages > 1) && (
-            <span className="rounded bg-[#EFF6FF] border border-[#1D4ED8]/35 px-1.5 py-0.5 text-[10px] font-bold text-[#0F2942] dark:bg-sky-950 dark:border-sky-500/40 dark:text-sky-200">
+            <span className="rounded bg-[var(--accent-soft)] border border-[#1E4E79]/25 px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-text)]">
               {assay.n_stages > 1 ? `${assay.n_stages} etapas` : '1 medición'}
             </span>
           )}
@@ -178,11 +178,11 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
                   <button
                     type="button"
                     onClick={() => setModalOpen(true)}
+                    title="Ver curva Corte Directo en pantalla completa"
                     aria-label={`Ampliar curva Corte Directo ${assay.assay_key}`}
-                    className="inline-flex items-center gap-1 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                    className="w-7 h-7 grid place-items-center rounded-lg border border-navy-800 bg-navy-950 text-slate-200 hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition-colors"
                   >
-                    <Maximize2 size={10} aria-hidden="true" />
-                    <span>Ampliar</span>
+                    <Maximize2 size={13} aria-hidden="true" />
                   </button>
                 </div>
                 <ScatterPlotChart
@@ -203,7 +203,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
               title={`Corte Directo (CD) — ${assay.assay_key}`}
               subtitle={`Profundidad ${fmtNum(assay.from_m)} – ${fmtNum(assay.to_m)} m · Lab: ${lab} · Fractura: ${cdData.frac}`}
               badges={
-                <span className="rounded-md bg-[#1D4ED8] px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
                   c = {fmtNum(cdData.coh, 3, ' MPa')} · φ = {fmtNum(cdData.fri, 2, '°')}
                 </span>
               }
@@ -263,11 +263,11 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
                   <button
                     type="button"
                     onClick={() => setModalOpen(true)}
+                    title="Ver curva Triaxial en pantalla completa"
                     aria-label={`Ampliar curva Triaxial ${assay.assay_key}`}
-                    className="inline-flex items-center gap-1 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                    className="w-7 h-7 grid place-items-center rounded-lg border border-navy-800 bg-navy-950 text-slate-200 hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition-colors"
                   >
-                    <Maximize2 size={10} aria-hidden="true" />
-                    <span>Ampliar</span>
+                    <Maximize2 size={13} aria-hidden="true" />
                   </button>
                 </div>
                 <ScatterPlotChart
@@ -287,7 +287,7 @@ export default function AssayDetailCard({ assay }: { assay: LogicalAssay }) {
               title={`Compresión Triaxial (TX) — ${assay.assay_key}`}
               subtitle={`Profundidad ${fmtNum(assay.from_m)} – ${fmtNum(assay.to_m)} m · Lab: ${lab} · Sector: ${sector}`}
               badges={
-                <span className="rounded-md bg-[#1D4ED8] px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
                   σci = {fmtNum(txData.sigCi, 2, ' MPa')} · mi = {fmtNum(txData.mi, 2)} · c ={' '}
                   {fmtNum(txData.coh, 2, ' MPa')} · φ = {fmtNum(txData.fri, 2, '°')}
                 </span>

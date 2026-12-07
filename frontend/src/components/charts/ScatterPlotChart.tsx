@@ -209,7 +209,7 @@ export default function ScatterPlotChart({
       )}
 
       {hoverInfo && (
-        <div className="mt-2 rounded-lg border border-[#1D4ED8]/50 bg-navy-900 px-3 py-1.5 text-xs font-bold text-[#1E3A8A] dark:text-[#BFDBFE] text-center tabular-nums">
+        <div className="mt-2 rounded-lg border border-navy-800 bg-navy-900 px-3 py-1.5 text-xs font-bold text-[var(--accent-text)] text-center tabular-nums">
           {hoverInfo}
         </div>
       )}

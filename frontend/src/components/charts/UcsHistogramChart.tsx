@@ -55,7 +55,7 @@ export default function UcsHistogramChart({ stat, values, projectName, height = 
         Distribución Real UCS – {stat.combo_key}
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H - 18}`} className="w-full" style={{ height: height - 18 }}>
+      <svg viewBox={`0 0 ${W} ${H - 18}`} className="w-full" style={{ height: height - 18 }} onMouseLeave={() => setHoverBin(null)}>
         {[0, 0.25, 0.5, 0.75, 1].map((f, i) => {
           const y = padT + f * plotH;
           const cnt = Math.round(maxCount * (1 - f));
@@ -127,7 +127,7 @@ export default function UcsHistogramChart({ stat, values, projectName, height = 
           P10 – P90: {stat.p10.toFixed(1)} – {stat.p90.toFixed(1)} MPa
         </div>
         {hoverBin !== null && bins[hoverBin] && (
-          <div className="mt-1 pt-1 border-t border-navy-800 text-[#1D4ED8] dark:text-[#93C5FD] font-bold">
+          <div className="mt-1 pt-1 border-t border-navy-800 text-[var(--accent-text)] font-bold">
             [{bins[hoverBin].lo.toFixed(1)}–{bins[hoverBin].hi.toFixed(1)}] → {bins[hoverBin].count} ens.
           </div>
         )}

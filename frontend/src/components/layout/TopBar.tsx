@@ -25,7 +25,7 @@ export default function TopBar() {
         <button
           type="button"
           onClick={toggleSidebar}
-          className="p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-200 transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] shrink-0"
+          className="p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-200 transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] shrink-0"
           title={isSidebarCollapsed ? 'Expandir menú lateral' : 'Contraer menú lateral'}
           aria-label={isSidebarCollapsed ? 'Expandir menú lateral' : 'Contraer menú lateral'}
         >
@@ -34,7 +34,7 @@ export default function TopBar() {
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] dark:bg-[#3B82F6] shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] dark:bg-[#7DD3FC] shrink-0" />
             <h2 className="text-xs sm:text-sm md:text-base font-black text-slate-100 tracking-wide truncate uppercase">
               VISUALIZACIÓN 3D DE LOGUEO Y ENSAYOS ESPECIALES
             </h2>
@@ -58,9 +58,9 @@ export default function TopBar() {
             role="tab"
             aria-selected={activeView === 'inicio'}
             onClick={() => setActiveView('inicio')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
               activeView === 'inicio'
-                ? 'bg-[#0F2942] dark:bg-[#1D4ED8] text-white shadow-sm'
+                ? 'bg-[var(--accent)] text-white shadow-sm'
                 : 'text-slate-200 hover:bg-navy-850'
             }`}
           >
@@ -72,9 +72,9 @@ export default function TopBar() {
             role="tab"
             aria-selected={activeView === 'taladro'}
             onClick={() => setActiveView('taladro')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
               activeView === 'taladro'
-                ? 'bg-[#0F2942] dark:bg-[#1D4ED8] text-white shadow-sm'
+                ? 'bg-[var(--accent)] text-white shadow-sm'
                 : 'text-slate-200 hover:bg-navy-850'
             }`}
           >
@@ -90,7 +90,7 @@ export default function TopBar() {
                 ? 'bg-amber-500'
                 : isSqlConnected
                 ? 'bg-emerald-600 dark:bg-emerald-400'
-                : 'bg-[#1D4ED8] dark:bg-[#60A5FA]'
+                : 'bg-[var(--accent)] dark:bg-[#7DD3FC]'
             }`}
           />
           <span className="text-xs font-bold text-slate-200">
@@ -103,7 +103,7 @@ export default function TopBar() {
               onClick={() => void reloadSql()}
               title="Actualizar caché SQL"
               aria-label="Actualizar caché SQL"
-              className="p-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+              className="p-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               <RefreshCw size={13} className={isLoadingProject ? 'animate-spin' : ''} />
             </button>

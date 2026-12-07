@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Download, Image as ImageIcon, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { downloadChartPng, downloadChartSvg } from '../../utils/chartExport';
 
@@ -50,49 +50,55 @@ export default function ChartModal({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-[#071324]/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#02040A]/75 backdrop-blur-sm"
         aria-hidden="true"
       />
 
-      {/* Dialog */}
+      {/* Dialog (sin borde blanco alrededor de la cabecera oscura) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative z-10 w-[96vw] max-w-6xl max-h-[92vh] surface-card rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+        className="relative z-10 w-[96vw] max-w-6xl max-h-[92vh] bg-white dark:bg-[#090F1D] border-0 ring-1 ring-black/25 dark:ring-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
       >
-        {/* Marine Navy Modal Header */}
-        <div className="bg-[#0F2942] px-4 sm:px-6 py-3.5 text-white border-b border-[#1E3A5F] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        {/* Header */}
+        <div className="bg-[#0F2942] dark:bg-[#0B1426] px-4 sm:px-6 py-3.5 text-white border-b border-black/15 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-black tracking-wide truncate">{title}</h3>
-            {subtitle && <p className="text-xs text-[#BFDBFE] font-medium truncate mt-0.5">{subtitle}</p>}
+            <h3 className="text-sm sm:text-base font-black tracking-wide truncate text-white">{title}</h3>
+            {subtitle && (
+              <p className="text-xs text-[#CBD5E1] font-medium truncate mt-0.5">{subtitle}</p>
+            )}
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
               onClick={() => void downloadChartPng(contentRef.current, title, darkMode)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#60A5FA]/60 bg-[#1D4ED8] hover:bg-[#2563EB] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              title="Descargar gráfico como PNG"
+              aria-label="Descargar gráfico PNG"
+              className="inline-flex items-center gap-1.5 rounded-lg border-0 bg-white/15 hover:bg-white/25 px-2.5 py-1.5 text-xs font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              <ImageIcon size={14} aria-hidden="true" />
-              <span>Descargar PNG</span>
+              <Download size={13} aria-hidden="true" />
+              <span>PNG</span>
             </button>
             <button
               type="button"
               onClick={() => downloadChartSvg(contentRef.current, title, darkMode)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-[#163659] hover:bg-[#1E4775] px-3 py-1.5 text-xs font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              title="Descargar gráfico como SVG"
+              aria-label="Descargar gráfico SVG"
+              className="inline-flex items-center gap-1.5 rounded-lg border-0 bg-white/15 hover:bg-white/25 px-2.5 py-1.5 text-xs font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              <Download size={14} aria-hidden="true" />
+              <Download size={13} aria-hidden="true" />
               <span>SVG</span>
             </button>
             <button
               type="button"
               onClick={onClose}
+              title="Cerrar (Esc)"
               aria-label="Cerrar pantalla completa"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-[#091A2E] hover:bg-[#B91C1C] hover:border-[#FCA5A5] px-2.5 py-1.5 text-xs font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className="w-8 h-8 grid place-items-center rounded-lg border-0 bg-white/10 hover:bg-rose-700 text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              <X size={15} aria-hidden="true" />
-              <span className="hidden sm:inline">Cerrar (Esc)</span>
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -105,7 +111,7 @@ export default function ChartModal({
         )}
 
         {/* Enlarged Chart Canvas */}
-        <div ref={contentRef} className="flex-1 overflow-y-auto p-4 sm:p-6 bg-navy-950">
+        <div ref={contentRef} className="flex-1 overflow-y-auto p-4 sm:p-6 bg-white dark:bg-[#090F1D]">
           {children}
         </div>
 

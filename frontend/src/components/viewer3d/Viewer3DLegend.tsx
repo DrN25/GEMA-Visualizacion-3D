@@ -29,7 +29,7 @@ export default function Viewer3DLegend({
             <button
               type="button"
               onClick={onResetFilter}
-              className="rounded bg-[#1D4ED8] px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-[#1E40AF]"
+              className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-[var(--accent-hover)]"
             >
               Todo
             </button>
@@ -64,7 +64,7 @@ export default function Viewer3DLegend({
                       title={`Clic para filtrar ${tp.code}`}
                       className={`flex items-center justify-between gap-1 rounded px-1.5 py-1 text-[10px] border transition-all ${
                         isAct
-                          ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white font-bold'
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white font-bold'
                           : 'border-transparent hover:bg-navy-900 text-slate-200'
                       } ${isDim ? 'opacity-40' : ''}`}
                     >
@@ -100,7 +100,7 @@ export default function Viewer3DLegend({
                       title={`${lp.code}${lp.name ? ` — ${lp.name}` : ''}`}
                       className={`w-full flex items-center justify-between gap-1.5 rounded px-1.5 py-0.5 text-[10px] border transition-all ${
                         isAct
-                          ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white font-bold'
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white font-bold'
                           : 'border-transparent hover:bg-navy-900 text-slate-200'
                       } ${isDim ? 'opacity-40' : ''}`}
                     >

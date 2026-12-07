@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { UcsComboStat } from '../../types/geomechanics';
+import FloatingTooltip from '../ui/FloatingTooltip';
 
 interface Props {
   rows: UcsComboStat[];
@@ -20,8 +21,19 @@ export default function UcsBoxplotChart({
   selectedCombo,
   onSelectCombo,
 }: Props) {
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const [hoverState, setHoverState] = useState<{ idx: number; clientX: number; clientY: number } | null>(null);
   const items = useMemo(() => rows.slice(0, maxCombos), [rows, maxCombos]);
+
+  useEffect(() => {
+    if (!hoverState) return;
+    const hide = () => setHoverState(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('blur', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('blur', hide);
+    };
+  }, [hoverState]);
 
   const isLarge = height >= 420;
   const W = isLarge ? 920 : maxCombos > 10 ? 780 : 440;
@@ -51,11 +63,11 @@ export default function UcsBoxplotChart({
 
   const slotW = plotW / items.length;
   const boxW = Math.min(isLarge ? 48 : 36, Math.max(16, slotW * 0.56));
-  const hovered = hoverIdx !== null ? items[hoverIdx] : null;
+  const hovered = hoverState !== null ? items[hoverState.idx] : null;
 
   return (
-    <div className="relative w-full select-none" onMouseLeave={() => setHoverIdx(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height }}>
+    <div className="relative w-full select-none" onMouseLeave={() => setHoverState(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height }} onMouseLeave={() => setHoverState(null)}>
         {[0, 0.25, 0.5, 0.75, 1].map((f, i) => {
           const val = yMax * (1 - f);
           const y = padT + f * plotH;
@@ -102,7 +114,7 @@ export default function UcsBoxplotChart({
           const yMed = toY(st.median);
           const yQ3 = toY(st.q3);
           const yMaxV = toY(st.max);
-          const isHov = hoverIdx === idx;
+          const isHov = hoverState?.idx === idx;
           const isSel = selectedCombo === st.combo_key;
           const shortLbl = isLarge || st.combo_key.length <= 13 ? st.combo_key : `${st.combo_key.slice(0, 12)}…`;
 
@@ -110,7 +122,8 @@ export default function UcsBoxplotChart({
             <g
               key={st.combo_key}
               className="cursor-pointer"
-              onMouseEnter={() => setHoverIdx(idx)}
+              onMouseMove={(ev) => setHoverState({ idx, clientX: ev.clientX, clientY: ev.clientY })}
+              onMouseLeave={() => setHoverState(null)}
               onClick={() => onSelectCombo?.(st.combo_key)}
             >
               <rect x={padL + slotW * idx} y={padT} width={slotW} height={plotH} fill="transparent" />
@@ -122,7 +135,7 @@ export default function UcsBoxplotChart({
                   width={slotW - 4}
                   height={plotH}
                   rx={4}
-                  fill="rgba(29, 78, 216, 0.1)"
+                  fill="rgba(30, 78, 121, 0.12)"
                 />
               )}
 
@@ -164,33 +177,33 @@ export default function UcsBoxplotChart({
         })}
       </svg>
 
-      {hovered && hoverIdx !== null && (
-        <div
-          className="pointer-events-none absolute top-2 z-20 rounded-xl border bg-navy-950/95 px-3 py-2 text-[11px] text-slate-100 shadow-xl backdrop-blur max-w-[235px]"
-          style={{
-            borderColor: hovered.meta.border,
-            right: hoverIdx < items.length / 2 ? '8px' : undefined,
-            left: hoverIdx >= items.length / 2 ? '56px' : undefined,
-          }}
-        >
-          <div className="font-black text-slate-100">{hovered.combo_key}</div>
-          <div className="text-[10px] text-slate-400 mb-1">
-            {hovered.familia} · N = {hovered.n}
+      <FloatingTooltip
+        visible={Boolean(hovered && hoverState)}
+        clientX={hoverState?.clientX ?? 0}
+        clientY={hoverState?.clientY ?? 0}
+        borderColor={hovered?.meta.border}
+      >
+        {hovered && (
+          <div>
+            <div className="font-black text-[#0F172A] dark:text-[#F1F5F9]">{hovered.combo_key}</div>
+            <div className="text-[10px] text-[#475569] dark:text-[#94A3B8] mb-1">
+              {hovered.familia} · N = {hovered.n}
+            </div>
+            <div className="tabular-nums">
+              Prom.: <b>{hovered.prom.toFixed(1)} MPa</b> · Mediana: <b>{hovered.median.toFixed(1)} MPa</b>
+            </div>
+            <div className="tabular-nums">
+              Q1 – Q3: {hovered.q1.toFixed(1)} – {hovered.q3.toFixed(1)} MPa
+            </div>
+            <div className="tabular-nums">
+              P10 – P90: {hovered.p10.toFixed(1)} – {hovered.p90.toFixed(1)} MPa
+            </div>
+            <div className="tabular-nums text-[10px] text-[#475569] dark:text-[#94A3B8]">
+              Rango: {hovered.min.toFixed(1)} – {hovered.max.toFixed(1)} MPa
+            </div>
           </div>
-          <div className="tabular-nums">
-            Prom.: <b>{hovered.prom.toFixed(1)} MPa</b> · Mediana: <b>{hovered.median.toFixed(1)} MPa</b>
-          </div>
-          <div className="tabular-nums">
-            Q1 – Q3: {hovered.q1.toFixed(1)} – {hovered.q3.toFixed(1)} MPa
-          </div>
-          <div className="tabular-nums">
-            P10 – P90: {hovered.p10.toFixed(1)} – {hovered.p90.toFixed(1)} MPa
-          </div>
-          <div className="tabular-nums text-[10px] text-slate-400">
-            Rango: {hovered.min.toFixed(1)} – {hovered.max.toFixed(1)} MPa
-          </div>
-        </div>
-      )}
+        )}
+      </FloatingTooltip>
     </div>
   );
 }

@@ -190,10 +190,11 @@ describe('GEMA Visualización 3D Frontend', () => {
     fetchSpy.mockRestore();
   });
 
-  it('renders Sidebar with Ensayos Visualización 3D brand, external link, and NO Reportes or Base de Datos card', () => {
+  it('renders Sidebar with Ensayos Visualización 3D brand (without 2.0), external link, and NO Reportes or Base de Datos card', () => {
     render(<Sidebar />);
     expect(screen.getByText('Ensayos')).toBeTruthy();
     expect(screen.getByText('Visualización 3D')).toBeTruthy();
+    expect(screen.queryByText('2.0')).toBeNull();
     expect(screen.queryByText(/Reportes/i)).toBeNull();
     expect(screen.queryByText(/Base de Datos/i)).toBeNull();
     const ext = screen.getByRole('link', { name: /Registro de Ensayos Especiales/i });
@@ -205,12 +206,16 @@ describe('GEMA Visualización 3D Frontend', () => {
     expect(optionValues).not.toContain('Todos');
   });
 
-  it('opens and closes fullscreen ChartModal when clicking Ampliar in BottomPanels', () => {
+  it('opens and closes fullscreen ChartModal with compact PNG, SVG and icon-only close buttons', () => {
     render(<BottomPanels />);
     const expandBtn = screen.getByRole('button', { name: /Ampliar Comportamiento UCS/i });
     fireEvent.click(expandBtn);
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Descargar gráfico PNG/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Descargar gráfico SVG/i })).toBeTruthy();
+    expect(screen.queryByText('Descargar PNG')).toBeNull();
+    expect(screen.queryByText('Cerrar (Esc)')).toBeNull();
     expect(screen.getByRole('button', { name: /Cerrar pantalla completa/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Cerrar pantalla completa/i }));
     expect(screen.queryByRole('dialog')).toBeNull();

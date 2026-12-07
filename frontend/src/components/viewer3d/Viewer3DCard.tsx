@@ -196,7 +196,7 @@ export default function Viewer3DCard() {
   };
 
   const cardShellClass = isFullscreen
-    ? 'fixed inset-3 z-[60] surface-card rounded-2xl shadow-2xl flex flex-col overflow-hidden'
+    ? 'fixed inset-3 z-[60] bg-white dark:bg-[#090F1D] border-0 ring-1 ring-black/25 dark:ring-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden'
     : 'surface-card rounded-xl flex flex-col overflow-hidden';
 
   return (
@@ -222,10 +222,10 @@ export default function Viewer3DCard() {
                 setLayersOpen(false);
                 setPickerOpen((o) => !o);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                 pickerOpen
-                  ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
-                  : 'border-navy-800 bg-navy-950 text-slate-100 hover:border-[#1D4ED8]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                  : 'border-navy-800 bg-navy-950 text-slate-100 hover:border-[var(--accent)]'
               }`}
               title="Buscar y enfocar sondaje por nombre"
             >
@@ -250,10 +250,10 @@ export default function Viewer3DCard() {
                 type="button"
                 onClick={() => handlePreset(mode)}
                 title={title}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] ${
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                   activePreset === mode
-                    ? 'bg-[#0F2942] dark:bg-[#1D4ED8] border-[#0F2942] dark:border-[#3B82F6] text-white'
-                    : 'bg-navy-950 border-navy-800 text-slate-200 hover:border-[#1D4ED8]'
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                    : 'bg-navy-950 border-navy-800 text-slate-200 hover:border-[var(--accent)]'
                 }`}
               >
                 {label}
@@ -263,15 +263,15 @@ export default function Viewer3DCard() {
             <button
               type="button"
               onClick={toggleFullscreen}
-              title={isFullscreen ? 'Salir de pantalla completa' : 'Abrir visor 3D en pantalla completa'}
-              className={`ml-1 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D4ED8] ${
+              aria-label={isFullscreen ? 'Salir de pantalla completa del visor 3D' : 'Abrir visor 3D en pantalla completa'}
+              title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              className={`ml-1 w-7 h-7 grid place-items-center rounded-lg border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                 isFullscreen
-                  ? 'bg-[#B91C1C] border-[#991B1B] text-white hover:bg-[#991B1B]'
-                  : 'bg-[#1D4ED8] border-[#1E40AF] text-white hover:bg-[#1E40AF]'
+                  ? 'bg-rose-700 border-rose-700 text-white hover:bg-rose-800'
+                  : 'border-navy-800 bg-navy-950 text-slate-200 hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)]'
               }`}
             >
-              {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
-              <span className="hidden sm:inline">{isFullscreen ? 'Salir' : 'Pantalla completa'}</span>
+              {isFullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -349,6 +349,7 @@ export default function Viewer3DCard() {
           <Viewer3DHolePicker
             open={pickerOpen}
             holes={sceneData?.holes || []}
+            lithoPalette={sceneData?.litho_palette || []}
             selectedHole={selectedHole}
             onSelectHole={handlePickHole}
             onClose={() => setPickerOpen(false)}
@@ -389,11 +390,11 @@ export default function Viewer3DCard() {
                 viewBox="0 0 26 26"
                 className="transition-transform duration-75"
               >
-                <polygon points="13,2 17,13 13,11 9,13" fill="#1D4ED8" />
+                <polygon points="13,2 17,13 13,11 9,13" fill="#0B6BCB" />
                 <polygon points="13,24 17,13 13,15 9,13" fill="#64748B" />
                 <circle cx="13" cy="13" r="1.6" fill="#FFFFFF" stroke="#0F2942" strokeWidth="1" />
               </svg>
-              <span className="text-[10px] font-black text-[#0F2942] dark:text-[#93C5FD]">N</span>
+              <span className="text-[10px] font-black text-[var(--accent-text)]">N</span>
             </div>
 
             <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-200 tabular-nums">
@@ -401,16 +402,16 @@ export default function Viewer3DCard() {
               <div
                 ref={scaleFillRef}
                 style={{ width: '72px' }}
-                className="h-1.5 border-b-2 border-l-2 border-r-2 border-[#1D4ED8] dark:border-[#60A5FA] transition-all"
+                className="h-1.5 border-b-2 border-l-2 border-r-2 border-[var(--accent)] dark:border-[#7DD3FC] transition-all"
               />
               <span ref={scaleLabelRef}>100 m</span>
             </div>
           </div>
 
           {isLoadingScene && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#0F2942]/45 backdrop-blur-[2px]">
+            <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#02040A]/55 backdrop-blur-[2px]">
               <div className="flex items-center gap-3 rounded-xl border border-navy-800 bg-navy-950 px-4 py-3 text-xs font-bold text-slate-100 shadow-2xl">
-                <span className="w-4 h-4 rounded-full border-2 border-[#1D4ED8] dark:border-[#60A5FA] border-t-transparent animate-spin" />
+                <span className="w-4 h-4 rounded-full border-2 border-[var(--accent)] dark:border-[#7DD3FC] border-t-transparent animate-spin" />
                 <span>Cargando modelo 3D...</span>
               </div>
             </div>

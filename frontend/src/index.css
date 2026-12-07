@@ -3,77 +3,89 @@
 @tailwind utilities;
 
 /* ============================================================================
- * SISTEMA DE DISEÑO TÉCNICO AZUL MARINO — WCAG 2.2 AA (>=4.5:1 texto, >=3:1 UI)
- * Modo Claro por defecto (:root / .light) + Modo Oscuro (.dark)
+ * SISTEMA DE DISEÑO TÉCNICO AZUL MARINO SOBRIO — WCAG 2.2 AA
+ * Modo Claro por defecto (:root / .light) + Modo Oscuro Negro Obsidiana (.dark)
  * ============================================================================ */
 :root {
   color-scheme: light;
 
-  /* Navy invertido para superficies claras con borde definido */
+  /* Superficies claras limpias con borde sutil definido */
   --navy-50: 15, 23, 42;
   --navy-100: 30, 41, 59;
   --navy-200: 51, 65, 85;
   --navy-300: 71, 85, 105;
   --navy-400: 100, 116, 139;
-  --navy-500: 29, 78, 216;   /* Azul marino primario #1D4ED8 */
-  --navy-600: 30, 64, 175;   /* #1E40AF */
-  --navy-700: 30, 58, 95;    /* #1E3A5F */
-  --navy-800: 203, 213, 225; /* #CBD5E1 borde sólido visible */
-  --navy-850: 226, 232, 240; /* #E2E8F0 hover sutil */
+  --navy-500: 11, 107, 203;  /* #0B6BCB Azul zafiro-océano vivo */
+  --navy-600: 9, 86, 166;    /* #0956A6 */
+  --navy-700: 15, 41, 66;    /* #0F2942 Azul marino estructural */
+  --navy-800: 216, 226, 236; /* #D8E2EC borde limpio */
+  --navy-850: 229, 236, 244; /* #E5ECF4 hover sutil */
   --navy-900: 241, 245, 249; /* #F1F5F9 superficie sutil */
   --navy-950: 255, 255, 255; /* #FFFFFF tarjeta */
 
-  /* Slate invertido: slate-100/200/300 oscuros para legibilidad >= 7:1 sobre blanco */
-  --slate-50: 15, 23, 42;    /* #0F172A */
+  /* Tokens semánticos de acento (WCAG AA >= 5.2:1 con blanco) */
+  --accent: #0B6BCB;
+  --accent-hover: #0956A6;
+  --accent-soft: #E8F3FC;
+  --accent-text: #0B6BCB;
+
+  /* Slate invertido para legibilidad >= 6.5:1 sobre blanco/canvas */
+  --slate-50: 15, 23, 42;
   --slate-100: 15, 23, 42;   /* #0F172A */
   --slate-200: 30, 41, 59;   /* #1E293B */
   --slate-300: 51, 65, 85;   /* #334155 */
-  --slate-400: 71, 85, 105;  /* #475569 (>= 6.3:1 sobre blanco/canvas) */
-  --slate-500: 71, 85, 105;  /* #475569 (nunca gris pálido ilegible) */
+  --slate-400: 71, 85, 105;  /* #475569 */
+  --slate-500: 71, 85, 105;
   --slate-600: 100, 116, 139;
   --slate-700: 203, 213, 225;
   --slate-800: 226, 232, 240;
   --slate-900: 241, 245, 249;
   --slate-950: 248, 250, 252;
 
-  --bg-app: #F1F5F9;
-  --scrollbar-thumb: #94A3B8;
-  --scrollbar-thumb-hover: #64748B;
-  --scrollbar-track: #E2E8F0;
+  --bg-app: #F4F7FA;
+  --scrollbar-thumb: #B6C4D4;
+  --scrollbar-thumb-hover: #8FA3B8;
+  --scrollbar-track: #E9EFF5;
 }
 
 .dark {
   color-scheme: dark;
 
+  /* Negro Obsidiana alineado a GEMA Ensayos Especiales */
   --navy-50: 241, 245, 249;
   --navy-100: 226, 232, 240;
   --navy-200: 203, 213, 225;
   --navy-300: 148, 163, 184;
-  --navy-400: 59, 130, 246;
-  --navy-500: 37, 99, 235;
-  --navy-600: 29, 78, 216;
-  --navy-700: 30, 58, 95;
-  --navy-800: 30, 52, 84;    /* #1E3454 borde azul marino nocturno */
-  --navy-850: 19, 39, 68;    /* #132744 hover */
-  --navy-900: 11, 23, 42;    /* #0B172A superficie sutil */
-  --navy-950: 6, 13, 26;     /* #060D1A fondo app azul marino noche */
+  --navy-400: 56, 189, 248;
+  --navy-500: 14, 112, 206;  /* #0E70CE Azul zafiro-océano vivo */
+  --navy-600: 11, 94, 176;   /* #0B5EB0 */
+  --navy-700: 15, 41, 66;    /* #0F2942 */
+  --navy-800: 30, 41, 59;    /* #1E293B borde obsidiana */
+  --navy-850: 15, 23, 42;    /* #0F172A hover */
+  --navy-900: 9, 15, 29;     /* #090F1D tarjeta obsidiana */
+  --navy-950: 2, 4, 10;      /* #02040A fondo negro profundo */
+
+  --accent: #0E70CE;
+  --accent-hover: #0B5EB0;
+  --accent-soft: #0C2540;
+  --accent-text: #38BDF8;
 
   --slate-50: 248, 250, 252;
-  --slate-100: 241, 245, 249; /* #F1F5F9 (>= 14:1) */
-  --slate-200: 226, 232, 240; /* #E2E8F0 */
-  --slate-300: 203, 213, 225; /* #CBD5E1 */
-  --slate-400: 148, 163, 184; /* #94A3B8 (>= 5.4:1 sobre #0B172A) */
-  --slate-500: 148, 163, 184; /* #94A3B8 */
+  --slate-100: 241, 245, 249;
+  --slate-200: 226, 232, 240;
+  --slate-300: 203, 213, 225;
+  --slate-400: 148, 163, 184;
+  --slate-500: 148, 163, 184;
   --slate-600: 100, 116, 139;
   --slate-700: 51, 65, 85;
   --slate-800: 30, 41, 59;
   --slate-900: 15, 23, 42;
-  --slate-950: 6, 13, 26;
+  --slate-950: 2, 4, 10;
 
-  --bg-app: #060D1A;
-  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
-  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.45);
-  --scrollbar-track: rgba(6, 13, 26, 0.7);
+  --bg-app: #02040A;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+  --scrollbar-track: #02040A;
 }
 
 @layer base {
@@ -85,34 +97,34 @@
   }
 }
 
-/* Tarjetas principales con separación nítida en claro y azul marino en oscuro */
+/* Tarjetas principales con separación limpia en claro y obsidiana en oscuro */
 .surface-card {
   background-color: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  border: 1px solid #D8E2EC;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
 .dark .surface-card {
-  background-color: #0B172A;
-  border: 1px solid #1E3454;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  background-color: #090F1D;
+  border: 1px solid #1E293B;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
 }
 
 /* TopBar adaptado al tema */
 .gema-topbar {
   background-color: rgba(255, 255, 255, 0.96);
-  border-color: #CBD5E1;
+  border-color: #D8E2EC;
 }
 
 .dark .gema-topbar {
-  background-color: rgba(9, 20, 38, 0.96);
-  border-color: #1E3454;
+  background-color: rgba(2, 4, 10, 0.94);
+  border-color: #1E293B;
 }
 
-/* Sidebar siempre Azul Marino Técnico (#0F2942 en claro, #071426 en oscuro) con alto contraste */
+/* Sidebar azul marino profundo en claro (#0F2942) y negro obsidiana en oscuro (#050914) */
 .gema-sidebar {
   background-color: #0F2942;
-  border-color: #1E3A5F;
+  border-color: #1C3D5E;
   color: #F8FAFC;
   --scrollbar-thumb: #3B5B84;
   --scrollbar-thumb-hover: #587AA8;
@@ -120,12 +132,12 @@
 }
 
 .dark .gema-sidebar {
-  background-color: #071426;
-  border-color: #1E3454;
+  background-color: #050914;
+  border-color: #1E293B;
   color: #F1F5F9;
-  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
-  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.45);
-  --scrollbar-track: #071426;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+  --scrollbar-track: #050914;
 }
 
 .tabular-nums {
@@ -154,38 +166,38 @@
   background: rgba(255, 255, 255, 0.96);
   color: #0F172A;
   border: 1px solid #94A3B8;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
   transition: background-color 0.12s, border-color 0.12s, color 0.12s;
 }
 
 .dark .v3d-hole-label {
-  background: rgba(11, 23, 42, 0.94);
+  background: rgba(9, 15, 29, 0.95);
   color: #F1F5F9;
-  border: 1px solid #3B82F6;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  border: 1px solid #334155;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .v3d-hole-label:hover,
 .v3d-hole-label.hovered {
   z-index: 12;
-  background: #1D4ED8;
+  background: var(--accent);
   color: #FFFFFF;
-  border-color: #93C5FD;
+  border-color: var(--accent-hover);
 }
 
 .v3d-hole-label.active {
   z-index: 14;
   background: #0F2942;
   color: #FFFFFF;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.55);
+  border-color: #091B2E;
+  box-shadow: 0 0 0 2px rgba(11, 107, 203, 0.35);
 }
 
 .dark .v3d-hole-label.active {
-  background: #1D4ED8;
+  background: #0E70CE;
   color: #FFFFFF;
-  border-color: #DBEAFE;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55);
+  border-color: #7DD3FC;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
