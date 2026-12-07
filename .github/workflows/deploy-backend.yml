@@ -1,4 +1,4 @@
-name: Deploy Backend to AlphaVPS
+name: Deploy Visualización 3D Backend to AlphaVPS
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Conectar a AlphaVPS y actualizar Backend
+      - name: Conectar a AlphaVPS y actualizar Backend Visualización 3D
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST || secrets.DO_HOST || '165.140.241.21' }}
@@ -37,12 +37,15 @@ jobs:
             echo "--> Desplegando GEMA Visualización 3D en AlphaVPS..."
             cd /var/www/GEMA-Visualizacion-3D
             df -h /
+            if [ -f docker-compose.yml ] && ! git ls-files --error-unmatch docker-compose.yml >/dev/null 2>&1; then
+              rm -f docker-compose.yml
+            fi
             git fetch --depth 1 origin main
             git reset --hard origin/main
 
             docker compose build backend
             if ! docker compose up -d backend; then
-              echo "ERROR al levantar backend:"
+              echo "ERROR al levantar gema-visualizacion-3d-backend:"
               docker compose ps -a
               docker compose logs --tail=60 backend || true
               exit 1
@@ -60,6 +63,7 @@ jobs:
               sleep 2
             done
 
-            echo "ERROR: el backend no respondió en /api/health tras el despliegue."
+            echo "ERROR: Backend Visualización 3D no respondió en http://127.0.0.1:8004/api/health"
+            docker compose ps -a
             docker compose logs --tail=60 backend || true
             exit 1
