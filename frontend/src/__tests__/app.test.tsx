@@ -1,0 +1,225 @@
+// @vitest-environment jsdom
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { getStoredDarkMode, persistTheme } from '../utils/theme';
+import { computeAlphaHalfDz, computeZoomProfileData } from '../utils/lithologyProfile';
+import { getActiveHoleStructures, useAppStore } from '../store/useAppStore';
+import BottomPanels from '../components/bottom/BottomPanels';
+import DrillholePanel from '../components/drillhole/DrillholePanel';
+import Sidebar from '../components/layout/Sidebar';
+import type { BootstrapPayload, LggRow, LogicalAssay } from '../types/geomechanics';
+
+const sampleMeta = {
+  combo_key: 'MZB_P',
+  display_text: 'MZB_P',
+  group: 'Monzonita Biotítica',
+  bg: '#FFD8B5',
+  border: '#C2410C',
+  text: '#000000',
+};
+
+const sampleBootstrap: BootstrapPayload = {
+  project: 'Ferrobamba',
+  valid_projects: ['Ferrobamba', 'Chalcobamba', 'Charcas'],
+  source_mode: 'sql',
+  source_status_text: 'SQL · 234 taladros',
+  sql_connected: true,
+  sql_error: null,
+  sql_server_label: 'sql8012.site4now.net / db_ad0a4f_gema',
+  data_rev: 0,
+  available_holes: ['FEGT25-001', 'FEGT25-002'],
+  default_hole: 'FEGT25-001',
+  metrics: { sondajes: 234, muestras: 4534, ensayos_especiales: 4534, litologias: 15 },
+  ucs_stats: {
+    rows: [
+      {
+        combo_key: 'MZB_P',
+        familia: 'Monzonita Biotítica',
+        n: 20,
+        prom: 92.5,
+        std: 18.2,
+        min: 54.0,
+        p10: 66.0,
+        q1: 79.0,
+        median: 91.0,
+        q3: 105.0,
+        p90: 118.0,
+        max: 132.0,
+        meta: sampleMeta,
+      },
+      {
+        combo_key: 'LMT',
+        familia: 'Caliza',
+        n: 12,
+        prom: 68.4,
+        std: 12.1,
+        min: 44.0,
+        p10: 51.0,
+        q1: 60.0,
+        median: 67.5,
+        q3: 78.0,
+        p90: 85.0,
+        max: 91.0,
+        meta: {
+          combo_key: 'LMT',
+          display_text: 'LMT',
+          group: 'Caliza',
+          bg: '#4E708F',
+          border: '#1E293B',
+          text: '#FFFFFF',
+        },
+      },
+    ],
+    values_by_combo: {
+      MZB_P: [60, 75, 80, 90, 95, 102, 110, 125],
+      LMT: [45, 55, 65, 70, 75, 85],
+    },
+  },
+  tables_summary: {
+    rows: [],
+    total_records: 0,
+    active_lithos: [],
+  },
+  test_colors: { UCS: '#1D4ED8' },
+};
+
+describe('GEMA Visualización 3D Frontend', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+    useAppStore.setState({
+      project: 'Ferrobamba',
+      sourceMode: 'sql',
+      activeView: 'inicio',
+      darkMode: false,
+      isSidebarCollapsed: false,
+      bootstrap: sampleBootstrap,
+      selectedHole: 'FEGT25-001',
+      selectedLito: 'MZB_P',
+      selectedAssay: null,
+      isLoadingProject: false,
+    });
+  });
+
+  it('defaults to light mode and persists theme using gema_vis3d_theme key', () => {
+    expect(getStoredDarkMode()).toBe(false);
+    persistTheme(true);
+    expect(localStorage.getItem('gema_vis3d_theme')).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(getStoredDarkMode()).toBe(true);
+    persistTheme(false);
+    expect(localStorage.getItem('gema_vis3d_theme')).toBe('light');
+    expect(document.documentElement.classList.contains('light')).toBe(true);
+    expect(getStoredDarkMode()).toBe(false);
+  });
+
+  it('zooms LGG profile exclusively to parent interval and computes Alpha inclination', () => {
+    const assay: LogicalAssay = {
+      assay_key: 'CHGT25-002-CD-M01',
+      test_code: 'CD',
+      sample_ids: ['CHGT25-002-CD-M01'],
+      from_m: 31.2,
+      to_m: 31.5,
+      mid_m: 31.35,
+      l1: 'LMT',
+      l2: '',
+      l3: '',
+      n_stages: 4,
+      summary_metric: 'c 0.12 MPa · φ 31.5°',
+      combo_meta: sampleMeta,
+      rows: [],
+    };
+    const lggRows: LggRow[] = [
+      { FROM: 20, TO: 30, LITO1: 'GD', LITO2: null, LITO3: null, COMBINACION: 'GD', FAMILIA: 'Granodiorita', RESISTENCIA: 'R3', FRAC_NAT: 5, meta: sampleMeta },
+      { FROM: 30, TO: 35, LITO1: 'MZB_P', LITO2: null, LITO3: null, COMBINACION: 'MZB_P', FAMILIA: 'Monzonita', RESISTENCIA: 'R4', FRAC_NAT: 4, meta: sampleMeta },
+    ];
+    const zoom = computeZoomProfileData(assay, lggRows, 100);
+    expect(zoom.zMin).toBe(30);
+    expect(zoom.zMax).toBe(35);
+    expect(zoom.sourceLabel).toContain('Tramo LGG');
+
+    const steep = computeAlphaHalfDz(35, 5);
+    expect(steep.hasAlpha).toBe(true);
+    expect(steep.dzHalf).toBeGreaterThan(0.5);
+
+    const perp = computeAlphaHalfDz(90, 5);
+    expect(perp.hasAlpha).toBe(true);
+    expect(perp.dzHalf).toBe(0);
+  });
+
+  it('updates histogram selection immediately when clicking row in BottomPanels without network calls', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    render(<BottomPanels />);
+    expect(screen.getByText(/Resumen – MZB_P/i)).toBeTruthy();
+
+    fireEvent.click(screen.getAllByText('LMT').find((el) => el.closest('tr'))!);
+    expect(useAppStore.getState().selectedLito).toBe('LMT');
+    expect(screen.getByText(/Resumen – LMT/i)).toBeTruthy();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('serves cached hole details synchronously without triggering blocking project loaders', async () => {
+    useAppStore.setState({
+      holeCache: {
+        '0:Ferrobamba:sql:FEGT25-002': {
+          hole_id: 'FEGT25-002',
+          meta: { proyecto: 'Ferrobamba', campania: '2025', sector: 'Norte', eoh: 150, east: 1, north: 2, rl: 3, az: 0, dip: -60 },
+          lito_source: 'logueo',
+          spans: [],
+          lgg_rows: [],
+          logical_assays: [],
+          assay_counts: { UCS: 1, CE: 0, TI: 0, CD: 0, TX: 0, PF: 0, total: 1 },
+          ensayos_rows: [],
+          ucs_depth_series: [],
+          elastic_series: [],
+          lgg_count: 0,
+          measurements_count: 1,
+        },
+      },
+    });
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await useAppStore.getState().selectHole('FEGT25-002');
+    expect(useAppStore.getState().selectedHole).toBe('FEGT25-002');
+    expect(useAppStore.getState().isLoadingProject).toBe(false);
+    expect(useAppStore.getState().isLoadingHole).toBe(false);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('renders Sidebar with Ensayos Visualización 3D brand, external link, and NO Reportes or Base de Datos card', () => {
+    render(<Sidebar />);
+    expect(screen.getByText('Ensayos')).toBeTruthy();
+    expect(screen.getByText('Visualización 3D')).toBeTruthy();
+    expect(screen.queryByText(/Reportes/i)).toBeNull();
+    expect(screen.queryByText(/Base de Datos/i)).toBeNull();
+    const ext = screen.getByRole('link', { name: /Registro de Ensayos Especiales/i });
+    expect(ext.getAttribute('target')).toBe('_blank');
+
+    const projectSelect = screen.getByLabelText(/Proyecto/i) as HTMLSelectElement;
+    const optionValues = Array.from(projectSelect.options).map((o) => o.value);
+    expect(optionValues).toEqual(['Ferrobamba', 'Chalcobamba', 'Charcas']);
+    expect(optionValues).not.toContain('Todos');
+  });
+
+  it('opens and closes fullscreen ChartModal when clicking Ampliar in BottomPanels', () => {
+    render(<BottomPanels />);
+    const expandBtn = screen.getByRole('button', { name: /Ampliar Comportamiento UCS/i });
+    fireEvent.click(expandBtn);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Cerrar pantalla completa/i })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Cerrar pantalla completa/i }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps getActiveHoleStructures referentially stable and renders DrillholePanel without infinite loop', () => {
+    const s1 = useAppStore.getState();
+    expect(getActiveHoleStructures(s1)).toBe(getActiveHoleStructures(s1));
+    render(<DrillholePanel />);
+    expect(screen.getByText(/Taladro: FEGT25-001/i)).toBeTruthy();
+  });
+});

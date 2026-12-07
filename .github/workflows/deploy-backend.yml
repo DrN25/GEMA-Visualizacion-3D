@@ -1,0 +1,65 @@
+name: Deploy Backend to AlphaVPS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/deploy-backend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-visualizacion-3d-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conectar a AlphaVPS y actualizar Backend
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST || secrets.DO_HOST || '165.140.241.21' }}
+          username: ${{ secrets.VPS_USER || secrets.DO_USER || 'root' }}
+          key: ${{ secrets.VPS_SSH_KEY || secrets.DO_SSH_KEY }}
+          password: ${{ secrets.VPS_PASSWORD || secrets.DO_PASSWORD }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            exec 9>/tmp/gema-deploy.lock
+            flock -w 300 9
+
+            echo "--> Desplegando GEMA Visualización 3D en AlphaVPS..."
+            cd /var/www/GEMA-Visualizacion-3D
+            df -h /
+            git fetch --depth 1 origin main
+            git reset --hard origin/main
+
+            docker compose build backend
+            if ! docker compose up -d backend; then
+              echo "ERROR al levantar backend:"
+              docker compose ps -a
+              docker compose logs --tail=60 backend || true
+              exit 1
+            fi
+
+            docker image prune -f >/dev/null 2>&1 || true
+            docker builder prune -f --keep-storage=4GB >/dev/null 2>&1 || true
+
+            for i in $(seq 1 15); do
+              if curl -sf http://127.0.0.1:8004/api/health; then
+                echo ""
+                docker compose ps
+                exit 0
+              fi
+              sleep 2
+            done
+
+            echo "ERROR: el backend no respondió en /api/health tras el despliegue."
+            docker compose logs --tail=60 backend || true
+            exit 1

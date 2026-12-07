@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * SISTEMA DE DISEÑO TÉCNICO AZUL MARINO — WCAG 2.2 AA (>=4.5:1 texto, >=3:1 UI)
+ * Modo Claro por defecto (:root / .light) + Modo Oscuro (.dark)
+ * ============================================================================ */
+:root {
+  color-scheme: light;
+
+  /* Navy invertido para superficies claras con borde definido */
+  --navy-50: 15, 23, 42;
+  --navy-100: 30, 41, 59;
+  --navy-200: 51, 65, 85;
+  --navy-300: 71, 85, 105;
+  --navy-400: 100, 116, 139;
+  --navy-500: 29, 78, 216;   /* Azul marino primario #1D4ED8 */
+  --navy-600: 30, 64, 175;   /* #1E40AF */
+  --navy-700: 30, 58, 95;    /* #1E3A5F */
+  --navy-800: 203, 213, 225; /* #CBD5E1 borde sólido visible */
+  --navy-850: 226, 232, 240; /* #E2E8F0 hover sutil */
+  --navy-900: 241, 245, 249; /* #F1F5F9 superficie sutil */
+  --navy-950: 255, 255, 255; /* #FFFFFF tarjeta */
+
+  /* Slate invertido: slate-100/200/300 oscuros para legibilidad >= 7:1 sobre blanco */
+  --slate-50: 15, 23, 42;    /* #0F172A */
+  --slate-100: 15, 23, 42;   /* #0F172A */
+  --slate-200: 30, 41, 59;   /* #1E293B */
+  --slate-300: 51, 65, 85;   /* #334155 */
+  --slate-400: 71, 85, 105;  /* #475569 (>= 6.3:1 sobre blanco/canvas) */
+  --slate-500: 71, 85, 105;  /* #475569 (nunca gris pálido ilegible) */
+  --slate-600: 100, 116, 139;
+  --slate-700: 203, 213, 225;
+  --slate-800: 226, 232, 240;
+  --slate-900: 241, 245, 249;
+  --slate-950: 248, 250, 252;
+
+  --bg-app: #F1F5F9;
+  --scrollbar-thumb: #94A3B8;
+  --scrollbar-thumb-hover: #64748B;
+  --scrollbar-track: #E2E8F0;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --navy-50: 241, 245, 249;
+  --navy-100: 226, 232, 240;
+  --navy-200: 203, 213, 225;
+  --navy-300: 148, 163, 184;
+  --navy-400: 59, 130, 246;
+  --navy-500: 37, 99, 235;
+  --navy-600: 29, 78, 216;
+  --navy-700: 30, 58, 95;
+  --navy-800: 30, 52, 84;    /* #1E3454 borde azul marino nocturno */
+  --navy-850: 19, 39, 68;    /* #132744 hover */
+  --navy-900: 11, 23, 42;    /* #0B172A superficie sutil */
+  --navy-950: 6, 13, 26;     /* #060D1A fondo app azul marino noche */
+
+  --slate-50: 248, 250, 252;
+  --slate-100: 241, 245, 249; /* #F1F5F9 (>= 14:1) */
+  --slate-200: 226, 232, 240; /* #E2E8F0 */
+  --slate-300: 203, 213, 225; /* #CBD5E1 */
+  --slate-400: 148, 163, 184; /* #94A3B8 (>= 5.4:1 sobre #0B172A) */
+  --slate-500: 148, 163, 184; /* #94A3B8 */
+  --slate-600: 100, 116, 139;
+  --slate-700: 51, 65, 85;
+  --slate-800: 30, 41, 59;
+  --slate-900: 15, 23, 42;
+  --slate-950: 6, 13, 26;
+
+  --bg-app: #060D1A;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.45);
+  --scrollbar-track: rgba(6, 13, 26, 0.7);
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-200 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-app);
+    color: rgb(var(--slate-100));
+  }
+}
+
+/* Tarjetas principales con separación nítida en claro y azul marino en oscuro */
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.dark .surface-card {
+  background-color: #0B172A;
+  border: 1px solid #1E3454;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* TopBar adaptado al tema */
+.gema-topbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: #CBD5E1;
+}
+
+.dark .gema-topbar {
+  background-color: rgba(9, 20, 38, 0.96);
+  border-color: #1E3454;
+}
+
+/* Sidebar siempre Azul Marino Técnico (#0F2942 en claro, #071426 en oscuro) con alto contraste */
+.gema-sidebar {
+  background-color: #0F2942;
+  border-color: #1E3A5F;
+  color: #F8FAFC;
+  --scrollbar-thumb: #3B5B84;
+  --scrollbar-thumb-hover: #587AA8;
+  --scrollbar-track: #0F2942;
+}
+
+.dark .gema-sidebar {
+  background-color: #071426;
+  border-color: #1E3454;
+  color: #F1F5F9;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.45);
+  --scrollbar-track: #071426;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* Etiquetas proyectadas en el Visor 3D — Contraste >= 7:1 */
+.v3d-hole-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0F172A;
+  border: 1px solid #94A3B8;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.dark .v3d-hole-label {
+  background: rgba(11, 23, 42, 0.94);
+  color: #F1F5F9;
+  border: 1px solid #3B82F6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.v3d-hole-label:hover,
+.v3d-hole-label.hovered {
+  z-index: 12;
+  background: #1D4ED8;
+  color: #FFFFFF;
+  border-color: #93C5FD;
+}
+
+.v3d-hole-label.active {
+  z-index: 14;
+  background: #0F2942;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.55);
+}
+
+.dark .v3d-hole-label.active {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  border-color: #DBEAFE;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,151 @@
+import { ExternalLink, FlaskConical, Home, Layers, Moon, Sun, UploadCloud, X } from 'lucide-react';
+import { ENSAYOS_ESPECIALES_URL } from '../../services/api';
+import { useAppStore } from '../../store/useAppStore';
+import type { ActiveView } from '../../types/geomechanics';
+import BrandLogo from './BrandLogo';
+import SidebarProjectControls from './SidebarProjectControls';
+
+const NAV_GROUPS: { category: string; items: { id: ActiveView; label: string; icon: typeof Home }[] }[] = [
+  {
+    category: 'VISUALIZACIÓN',
+    items: [{ id: 'inicio', label: 'Inicio', icon: Home }],
+  },
+  {
+    category: 'DATOS Y ANÁLISIS',
+    items: [
+      { id: 'carga', label: 'Carga de Datos', icon: UploadCloud },
+      { id: 'lito', label: 'Caracterización litológica', icon: Layers },
+    ],
+  },
+];
+
+export default function Sidebar() {
+  const { activeView, setActiveView, darkMode, setDarkMode, isSidebarCollapsed, toggleSidebar } = useAppStore();
+
+  const handleNav = (view: ActiveView) => {
+    setActiveView(view);
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && !isSidebarCollapsed) {
+      toggleSidebar();
+    }
+  };
+
+  return (
+    <>
+      {!isSidebarCollapsed && (
+        <div
+          onClick={toggleSidebar}
+          className="fixed inset-0 bg-[#071324]/70 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        aria-label="Barra lateral de navegación y controles"
+        className={`gema-sidebar border-r flex flex-col h-screen select-none shadow-2xl relative z-50 md:z-20 transition-all duration-300 ease-in-out text-left ${
+          isSidebarCollapsed
+            ? 'w-0 opacity-0 border-r-0 pointer-events-none overflow-hidden'
+            : 'w-64 opacity-100 fixed md:static inset-y-0 left-0'
+        }`}
+      >
+        <div className="w-64 flex flex-col h-full shrink-0">
+          {/* Header */}
+          <div className="p-4 border-b border-[#1E3A5F] flex items-center justify-between gap-2 shrink-0">
+            <BrandLogo onClick={() => handleNav('inicio')} />
+
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-[#163659] hover:bg-[#1E4775] border border-[#3B6496] text-white transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA]"
+                title={`Cambiar a modo ${darkMode ? 'claro' : 'oscuro'}`}
+                aria-label={`Cambiar a modo ${darkMode ? 'claro' : 'oscuro'}`}
+              >
+                {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                className="p-2 rounded-lg text-white hover:bg-[#163659] md:hidden transition-colors"
+                title="Cerrar menú"
+                aria-label="Cerrar menú"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* Nav + Bottom-anchored Project Controls */}
+          <div className="flex-1 overflow-y-auto flex flex-col">
+            <nav aria-label="Módulos Visualización 3D" className="p-3 space-y-4">
+              {NAV_GROUPS.map(({ category, items }) => (
+                <div key={category} className="space-y-1">
+                  <h3 className="text-[10px] font-black text-[#CBD5E1] uppercase tracking-widest px-3 mb-1 flex items-center gap-1.5">
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                    {category}
+                  </h3>
+
+                  {items.map(({ id, label, icon: Icon }) => {
+                    const active = activeView === id || (id === 'inicio' && activeView === 'taladro');
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => handleNav(id)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`relative flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA] ${
+                          active
+                            ? 'bg-[#1D4ED8] text-white font-bold shadow-sm'
+                            : 'text-[#E2E8F0] hover:bg-[#163659] hover:text-white font-semibold'
+                        }`}
+                      >
+                        <Icon
+                          size={16}
+                          className={`shrink-0 ${active ? 'text-white' : 'text-[#93C5FD]'}`}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate leading-tight tracking-wide">{label}</span>
+                        {active && (
+                          <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-1 rounded-l-md bg-[#93C5FD]" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+
+              {/* External Link: Registro de Ensayos Especiales (Sin Reportes) */}
+              <div className="space-y-1">
+                <h3 className="text-[10px] font-black text-[#CBD5E1] uppercase tracking-widest px-3 mb-1 flex items-center gap-1.5">
+                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                  SISTEMAS GEMA
+                </h3>
+                <a
+                  href={ENSAYOS_ESPECIALES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Ir a Registro de Ensayos Especiales (${ENSAYOS_ESPECIALES_URL})`}
+                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#3B6496] bg-[#163659] hover:bg-[#1E4775] px-2.5 py-2 text-[11px] font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA]"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <FlaskConical size={15} className="shrink-0 text-[#93C5FD]" aria-hidden="true" />
+                    <span className="leading-tight">Registro de Ensayos Especiales</span>
+                  </span>
+                  <ExternalLink size={12} className="shrink-0 text-[#BFDBFE]" aria-hidden="true" />
+                </a>
+              </div>
+            </nav>
+
+            {/* Sección anclada abajo: Origen de Datos, Proyecto, Sondaje Activo */}
+            <SidebarProjectControls />
+          </div>
+
+          {/* Copyright Footer */}
+          <div className="px-3 py-2.5 border-t border-[#1E3A5F] text-[10px] text-[#CBD5E1] text-center font-bold uppercase tracking-wider shrink-0">
+            Ensayos · Visualización 3D &copy; 2026
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}

@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: gema-visualizacion-3d-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "127.0.0.1:8004:8004"
+    mem_limit: 1536m
+    restart: unless-stopped
+    networks:
+      - default
+      - gema_proxy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  gema_proxy:
+    external: true
