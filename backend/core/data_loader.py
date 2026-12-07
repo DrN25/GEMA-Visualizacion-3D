@@ -140,7 +140,7 @@ DATASET_CONFIGS = {
         },
     },
     "litologia": {
-        "title": "Logueo Litológico / Assay (Intervalos Desde-Hasta)",
+        "title": "Logueo Litológico (Intervalos Desde-Hasta)",
         "recognized_files": "BD_SONDAJES_LOGUEO_2026_Rev1.xlsx (hoja Litologia) · asay*.csv / .xlsx",
         "synonyms_hint": "HOLEID (HOLE, SONDAJE) · FROM (DESDE) · TO (HASTA) · LITO1 (LITO 1, SIMPLE_LITH, LITOLOGIA, LITH) · LITO2 · LITO3",
         "required_cols": ["HOLEID", "FROM", "TO", "LITO1"],
