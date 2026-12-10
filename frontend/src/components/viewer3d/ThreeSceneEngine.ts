@@ -23,6 +23,64 @@ export interface ViewerCallbacks {
   onPresetChange: (preset: CameraPreset) => void;
 }
 
+export interface TopoAppearance {
+  meshColor: number;
+  meshOpacity: number;
+  lineColor: number;
+  lineOpacity: number;
+}
+
+export function getTopographyThemePalette(dark: boolean): TopoAppearance {
+  return dark
+    ? {
+        meshColor: 0xd9b89a,
+        meshOpacity: 0.36,
+        lineColor: 0xa67c52,
+        lineOpacity: 0.28,
+      }
+    : {
+        meshColor: 0xffffff,
+        meshOpacity: 0.44,
+        lineColor: 0x7c532e,
+        lineOpacity: 0.25,
+      };
+}
+
+/** Calcula colores cálidos tipo tierra/acuarela según cota Y para que el relieve sea legible sin tapar los sondajes. */
+export function buildTopographyElevationColors(positions: number[]): Float32Array {
+  const vertexCount = Math.floor(positions.length / 3);
+  const colors = new Float32Array(vertexCount * 3);
+  if (vertexCount === 0) return colors;
+
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (let i = 1; i < positions.length; i += 3) {
+    const y = positions[i];
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const rangeY = maxY - minY;
+
+  const lowColor = new THREE.Color(0x8c6239);
+  const midColor = new THREE.Color(0xb08456);
+  const highColor = new THREE.Color(0xd4ae84);
+  const work = new THREE.Color();
+
+  for (let v = 0; v < vertexCount; v++) {
+    const y = positions[v * 3 + 1];
+    const t = rangeY > 1e-4 ? clamp((y - minY) / rangeY, 0, 1) : 0.5;
+    if (t <= 0.55) {
+      work.lerpColors(lowColor, midColor, t / 0.55);
+    } else {
+      work.lerpColors(midColor, highColor, (t - 0.55) / 0.45);
+    }
+    colors[v * 3] = work.r;
+    colors[v * 3 + 1] = work.g;
+    colors[v * 3 + 2] = work.b;
+  }
+  return colors;
+}
+
 const UP = new THREE.Vector3(0, 1, 0);
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -91,6 +149,8 @@ export class ThreeSceneEngine {
   private ringsMesh: THREE.InstancedMesh | null = null;
   private collarsMesh: THREE.InstancedMesh | null = null;
   private topoGroup: THREE.Group | null = null;
+  private topoMeshMat: THREE.MeshLambertMaterial | null = null;
+  private topoLineMat: THREE.LineBasicMaterial | null = null;
   private highlightGroup: THREE.Group | null = null;
   private selectedRingGroup: THREE.Group | null = null;
   private measureGroup: THREE.Group | null = null;
@@ -269,9 +329,24 @@ export class ThreeSceneEngine {
     this.fillLight.intensity = dark ? 0.42 : 0.65;
   }
 
+  private applyTopoTheme() {
+    const palette = getTopographyThemePalette(this.darkMode);
+    if (this.topoMeshMat) {
+      this.topoMeshMat.color.setHex(palette.meshColor);
+      this.topoMeshMat.opacity = palette.meshOpacity;
+      this.topoMeshMat.needsUpdate = true;
+    }
+    if (this.topoLineMat) {
+      this.topoLineMat.color.setHex(palette.lineColor);
+      this.topoLineMat.opacity = palette.lineOpacity;
+      this.topoLineMat.needsUpdate = true;
+    }
+  }
+
   public setTheme(dark: boolean) {
     this.darkMode = dark;
     this.applyThemeLighting(dark);
+    this.applyTopoTheme();
     if (this.data) {
       this.rebuildGrid();
       this.applyInstanceColors();
@@ -575,6 +650,8 @@ export class ThreeSceneEngine {
     this.ringsMesh = null;
     this.collarsMesh = null;
     this.topoGroup = null;
+    this.topoMeshMat = null;
+    this.topoLineMat = null;
     this.highlightGroup = null;
     this.selectedRingGroup = null;
     this.gridHelper = null;
@@ -702,25 +779,38 @@ export class ThreeSceneEngine {
     }
 
     const topoGrp = new THREE.Group();
+    const palette = getTopographyThemePalette(this.darkMode);
     if (triIndices.length > 0) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(buildTopographyElevationColors(positions), 3));
       geo.setIndex(triIndices);
       geo.computeVertexNormals();
       const mat = new THREE.MeshLambertMaterial({
-        color: this.darkMode ? 0x475569 : 0xcbd5e1,
+        color: palette.meshColor,
+        vertexColors: true,
         transparent: true,
-        opacity: 0.34,
+        opacity: palette.meshOpacity,
         side: THREE.DoubleSide,
         depthWrite: false,
       });
-      topoGrp.add(new THREE.Mesh(geo, mat));
+      this.topoMeshMat = mat;
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = 1;
+      topoGrp.add(mesh);
     }
     if (linePositions.length > 0) {
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.36 });
-      topoGrp.add(new THREE.LineSegments(lineGeo, lineMat));
+      const lineMat = new THREE.LineBasicMaterial({
+        color: palette.lineColor,
+        transparent: true,
+        opacity: palette.lineOpacity,
+      });
+      this.topoLineMat = lineMat;
+      const lines = new THREE.LineSegments(lineGeo, lineMat);
+      lines.renderOrder = 2;
+      topoGrp.add(lines);
     }
     topoGrp.visible = this.showTopo;
     this.topoGroup = topoGrp;

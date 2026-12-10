@@ -8,6 +8,10 @@ import BottomPanels from '../components/bottom/BottomPanels';
 import DrillholePanel from '../components/drillhole/DrillholePanel';
 import Sidebar from '../components/layout/Sidebar';
 import TopBar from '../components/layout/TopBar';
+import {
+  buildTopographyElevationColors,
+  getTopographyThemePalette,
+} from '../components/viewer3d/ThreeSceneEngine';
 import type { BootstrapPayload, LggRow, LogicalAssay } from '../types/geomechanics';
 
 const sampleMeta = {
@@ -191,9 +195,9 @@ describe('GEMA Visualización 3D Frontend', () => {
     fetchSpy.mockRestore();
   });
 
-  it('renders Sidebar with Ensayos Visualización 3D brand (without 2.0), external link, and NO Reportes or Base de Datos card', () => {
+  it('renders Sidebar with Ensayos Especiales Visualización 3D brand (without 2.0), external link, and NO Reportes or Base de Datos card', () => {
     render(<Sidebar />);
-    expect(screen.getByText('Ensayos')).toBeTruthy();
+    expect(screen.getByText('Ensayos Especiales')).toBeTruthy();
     expect(screen.getByText('Visualización 3D')).toBeTruthy();
     expect(screen.queryByText('2.0')).toBeNull();
     expect(screen.queryByText(/Reportes/i)).toBeNull();
@@ -235,5 +239,20 @@ describe('GEMA Visualización 3D Frontend', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(screen.queryByRole('tab', { name: /Visualización 3D/i })).toBeNull();
     expect(screen.queryByRole('tab', { name: /Análisis por Taladro/i })).toBeNull();
+  });
+
+  it('builds warm earthy watercolor elevation vertex colors and theme palette for topography mesh', () => {
+    const colors = buildTopographyElevationColors([0, 10, 0, 10, 20, 0, 20, 30, 0]);
+    expect(colors.length).toBe(9);
+    // Warm earth tones satisfy R > G > B and crest vertex is brighter than valley vertex
+    expect(colors[0]).toBeGreaterThan(colors[1]);
+    expect(colors[1]).toBeGreaterThan(colors[2]);
+    expect(colors[6]).toBeGreaterThan(colors[0]);
+
+    const light = getTopographyThemePalette(false);
+    const dark = getTopographyThemePalette(true);
+    expect(light.meshOpacity).toBeGreaterThan(0.35);
+    expect(dark.meshOpacity).toBeGreaterThan(0.3);
+    expect(light.lineColor).not.toBe(0x94a3b8);
   });
 });

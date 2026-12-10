@@ -38,7 +38,7 @@ export default function BrandLogo({ onClick }: BrandLogoProps) {
       </div>
       <div className="min-w-0">
         <h1 className="font-black text-xs tracking-wide text-white uppercase leading-none">
-          Ensayos
+          Ensayos Especiales
         </h1>
         <p className="text-[11px] text-[#38BDF8] font-bold tracking-wide truncate mt-1 leading-none">
           Visualización 3D

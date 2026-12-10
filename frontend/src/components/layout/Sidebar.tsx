@@ -144,7 +144,7 @@ export default function Sidebar() {
 
           {/* Copyright Footer */}
           <div className="px-3 py-2.5 border-t border-[#1D3E5E] dark:border-[#1E293B] text-[10px] text-[#CBD5E1] text-center font-bold uppercase tracking-wider shrink-0">
-            Ensayos · Visualización 3D &copy; 2026
+            Ensayos Especiales · Visualización 3D &copy; 2026
           </div>
         </div>
       </aside>
