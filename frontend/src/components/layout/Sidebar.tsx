@@ -86,7 +86,7 @@ export default function Sidebar() {
                   </h3>
 
                   {items.map(({ id, label, icon: Icon }) => {
-                    const active = activeView === id || (id === 'inicio' && activeView === 'taladro');
+                    const active = activeView === id;
                     return (
                       <button
                         key={id}

@@ -7,6 +7,7 @@ import { getActiveHoleStructures, useAppStore } from '../store/useAppStore';
 import BottomPanels from '../components/bottom/BottomPanels';
 import DrillholePanel from '../components/drillhole/DrillholePanel';
 import Sidebar from '../components/layout/Sidebar';
+import TopBar from '../components/layout/TopBar';
 import type { BootstrapPayload, LggRow, LogicalAssay } from '../types/geomechanics';
 
 const sampleMeta = {
@@ -226,5 +227,13 @@ describe('GEMA Visualización 3D Frontend', () => {
     expect(getActiveHoleStructures(s1)).toBe(getActiveHoleStructures(s1));
     render(<DrillholePanel />);
     expect(screen.getByText(/Taladro: FEGT25-001/i)).toBeTruthy();
+  });
+
+  it('renders TopBar without Visualización 3D or Análisis por Taladro tabs', () => {
+    render(<TopBar />);
+    expect(screen.getByText('SQL Server Conectado')).toBeTruthy();
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.queryByRole('tab', { name: /Visualización 3D/i })).toBeNull();
+    expect(screen.queryByRole('tab', { name: /Análisis por Taladro/i })).toBeNull();
   });
 });

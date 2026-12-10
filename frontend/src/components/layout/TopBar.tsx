@@ -1,10 +1,8 @@
-import { Activity, Box, Menu, RefreshCw } from 'lucide-react';
+import { Menu, RefreshCw } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 
 export default function TopBar() {
   const {
-    activeView,
-    setActiveView,
     isSidebarCollapsed,
     toggleSidebar,
     project,
@@ -46,52 +44,9 @@ export default function TopBar() {
         </div>
       </div>
 
-      {/* Right: Navigation Pills + Database Status Badge */}
+      {/* Right: Database Status Badge */}
       <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-end min-w-0">
-        <div
-          role="tablist"
-          aria-label="Vistas principales"
-          className="inline-flex items-center rounded-xl border border-navy-800 bg-navy-900 p-1 gap-1 shadow-sm"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === 'inicio'}
-            onClick={() => setActiveView('inicio')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
-              activeView === 'inicio'
-                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
-                : 'border-transparent text-slate-200 hover:bg-navy-850'
-            }`}
-          >
-            <Box
-              size={14}
-              aria-hidden="true"
-              className={activeView === 'inicio' ? 'text-[var(--active-text)]' : 'text-[#006AE6] dark:text-[#38BDF8]'}
-            />
-            <span>Visualización 3D</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === 'taladro'}
-            onClick={() => setActiveView('taladro')}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
-              activeView === 'taladro'
-                ? 'bg-[var(--active-bg)] text-[var(--active-text)] border-[var(--active-border)] shadow-sm'
-                : 'border-transparent text-slate-200 hover:bg-navy-850'
-            }`}
-          >
-            <Activity
-              size={14}
-              aria-hidden="true"
-              className={activeView === 'taladro' ? 'text-[var(--active-text)]' : 'text-[#006AE6] dark:text-[#38BDF8]'}
-            />
-            <span>Análisis por Taladro</span>
-          </button>
-        </div>
-
-        <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-navy-800 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <span
             className={`w-2.5 h-2.5 rounded-full ${
               isFallback

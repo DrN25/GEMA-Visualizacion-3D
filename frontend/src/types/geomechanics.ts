@@ -1,6 +1,6 @@
 export type ProjectName = 'Ferrobamba' | 'Chalcobamba' | 'Charcas';
 export type SourceMode = 'sql' | 'excel';
-export type ActiveView = 'inicio' | 'carga' | 'lito' | 'taladro';
+export type ActiveView = 'inicio' | 'carga' | 'lito';
 export type DrillholeSubtab = 'Resumen' | 'Litología' | 'Ensayos' | 'Gráficos';
 export type TestCode = 'UCS' | 'CE' | 'TI' | 'CD' | 'TX' | 'PF' | 'OTRO';
 

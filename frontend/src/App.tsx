@@ -6,7 +6,6 @@ import DrillholePanel from './components/drillhole/DrillholePanel';
 import BottomPanels from './components/bottom/BottomPanels';
 import DataUploadView from './components/views/DataUploadView';
 import LithologyAnalysisView from './components/views/LithologyAnalysisView';
-import DrillholeAnalysisView from './components/views/DrillholeAnalysisView';
 import { useAppStore } from './store/useAppStore';
 
 export default function App() {
@@ -65,7 +64,6 @@ export default function App() {
 
           {activeView === 'carga' && <DataUploadView />}
           {activeView === 'lito' && <LithologyAnalysisView />}
-          {activeView === 'taladro' && <DrillholeAnalysisView />}
         </main>
       </div>
     </div>
