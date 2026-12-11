@@ -280,5 +280,21 @@ describe('GEMA Visualización 3D Frontend', () => {
     const packed = await prepareTopographyUploadFile(file);
     expect(packed.name).toMatch(/^topo_mina\.dxf\.gtopo(\.gz)?$/);
     expect(packed.size).toBeGreaterThan(20);
+
+    // Ensure CRLF split right across chunk boundaries does not shift code/value parity
+    const crlfDxf = [
+      '0', 'SECTION', '2', 'ENTITIES',
+      '0', 'POINT', '8', 'P1', '10', '792000', '20', '8442000', '30', '4100',
+      '0', 'POINT', '8', 'P2', '10', '793000', '20', '8443000', '30', '4200',
+      '0', 'ENDSEC', '0', 'EOF',
+    ].join('\r\n');
+    const crlfFile = new File([crlfDxf], 'crlf_split.dxf', { type: 'application/octet-stream' });
+    for (const chunkSize of [7, 11, 13, 17]) {
+      const res = await parseDxfFile(crlfFile, chunkSize);
+      expect(res).not.toBeNull();
+      expect(res!.sourcePointsCount).toBe(2);
+      expect(res!.x[1]).toBe(793000);
+      expect(res!.z[1]).toBe(4200);
+    }
   });
 });

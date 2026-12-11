@@ -68,7 +68,7 @@ async function gzipBytes(bytes: Uint8Array): Promise<Uint8Array | null> {
  * Parsea un archivo DXF por bloques (sin cargar todo el texto en RAM)
  * extrayendo entidades 3D (POINT, VERTEX, LINE, 3DFACE, LWPOLYLINE).
  */
-export async function parseDxfFile(file: File): Promise<ParsedDxfSummary | null> {
+export async function parseDxfFile(file: File, chunkBytes = CHUNK_BYTES): Promise<ParsedDxfSummary | null> {
   const xs = new Float64List();
   const ys = new Float64List();
   const zs = new Float64List();
@@ -139,6 +139,7 @@ export async function parseDxfFile(file: File): Promise<ParsedDxfSummary | null>
 
   let pendingCode: string | null = null;
   let leftover = '';
+  let lastEndedWithCR = false;
   let stopped = false;
 
   const processLine = (rawLine: string) => {
@@ -220,11 +221,13 @@ export async function parseDxfFile(file: File): Promise<ParsedDxfSummary | null>
   };
 
   const decoder = new TextDecoder('utf-8');
-  for (let offset = 0; offset < file.size && !stopped; offset += CHUNK_BYTES) {
-    const end = Math.min(file.size, offset + CHUNK_BYTES);
+  for (let offset = 0; offset < file.size && !stopped; offset += chunkBytes) {
+    const end = Math.min(file.size, offset + chunkBytes);
     const buf = await readBlobArrayBuffer(file.slice(offset, end));
     const isLast = end >= file.size;
-    const text = leftover + decoder.decode(buf, { stream: !isLast });
+    const decoded = decoder.decode(buf, { stream: !isLast });
+    const text = leftover + (lastEndedWithCR && decoded.startsWith('\n') ? decoded.slice(1) : decoded);
+    lastEndedWithCR = false;
 
     let lineStart = 0;
     for (let i = 0; i < text.length; i++) {
@@ -232,8 +235,14 @@ export async function parseDxfFile(file: File): Promise<ParsedDxfSummary | null>
       if (ch === 10 || ch === 13) {
         processLine(text.slice(lineStart, i));
         if (stopped) break;
-        if (ch === 13 && i + 1 < text.length && text.charCodeAt(i + 1) === 10) {
-          i++;
+        if (ch === 13) {
+          if (i + 1 < text.length) {
+            if (text.charCodeAt(i + 1) === 10) {
+              i++;
+            }
+          } else if (!isLast) {
+            lastEndedWithCR = true;
+          }
         }
         lineStart = i + 1;
       }
