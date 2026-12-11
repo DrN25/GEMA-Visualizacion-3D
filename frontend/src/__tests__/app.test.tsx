@@ -12,6 +12,7 @@ import {
   buildTopographyElevationColors,
   getTopographyThemePalette,
 } from '../components/viewer3d/ThreeSceneEngine';
+import { parseDxfFile, prepareTopographyUploadFile } from '../utils/dxfParser';
 import type { BootstrapPayload, LggRow, LogicalAssay } from '../types/geomechanics';
 
 const sampleMeta = {
@@ -254,5 +255,30 @@ describe('GEMA Visualización 3D Frontend', () => {
     expect(light.meshOpacity).toBeGreaterThan(0.35);
     expect(dark.meshOpacity).toBeGreaterThan(0.3);
     expect(light.lineColor).not.toBe(0x94a3b8);
+  });
+
+  it('parses DXF entities in chunks and packs compact GTOPO1 payload', async () => {
+    const dxfText = [
+      '0', 'SECTION', '2', 'ENTITIES',
+      '0', '3DFACE', '8', 'SUPERFICIE',
+      '10', '792000.5', '20', '8442000.25', '30', '4100.0',
+      '11', '792100.5', '21', '8442000.25', '31', '4120.0',
+      '12', '792000.5', '22', '8442100.25', '32', '4135.0',
+      '0', 'LWPOLYLINE', '8', 'CURVAS', '38', '4150.0',
+      '10', '792050.0', '20', '8442050.0',
+      '10', '792060.0', '20', '8442060.0',
+      '0', 'ENDSEC', '0', 'EOF',
+    ].join('\n');
+    const file = new File([dxfText], 'topo_mina.dxf', { type: 'application/octet-stream' });
+    const parsed = await parseDxfFile(file);
+    expect(parsed).not.toBeNull();
+    expect(parsed!.sourcePointsCount).toBe(5);
+    expect(parsed!.layers).toEqual(['CURVAS', 'SUPERFICIE']);
+    expect(parsed!.x[0]).toBeCloseTo(792000.5);
+    expect(parsed!.z[4]).toBeCloseTo(4150.0);
+
+    const packed = await prepareTopographyUploadFile(file);
+    expect(packed.name).toMatch(/^topo_mina\.dxf\.gtopo(\.gz)?$/);
+    expect(packed.size).toBeGreaterThan(20);
   });
 });

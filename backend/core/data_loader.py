@@ -9,7 +9,13 @@ import unicodedata
 import numpy as np
 import pandas as pd
 from core.desurvey import desurvey_minimum_curvature, interpolate_drillhole_point
-from core.dxf_loader import parse_dxf_stream, parse_xyz_bytes, interpolate_topography_z
+from core.dxf_loader import (
+    parse_dxf_bytes,
+    parse_dxf_stream,
+    parse_gtopo_bytes,
+    parse_xyz_bytes,
+    interpolate_topography_z,
+)
 from core.lithology_catalog import (
     LITHOLOGY_CATALOG,
     LITHO_COLORS,
@@ -421,17 +427,22 @@ def import_dataset_from_bytes(decoded: bytes, filename: str, target_key: str = N
         return target_key, pd.DataFrame(), "Contenido de archivo vacío o inválido.", False
 
     low_name = (filename or "").lower()
-    if target_key == "topografia" or low_name.endswith((".dxf", ".xyz")):
+    if target_key == "topografia" or low_name.endswith((".dxf", ".dxf.gz", ".xyz", ".xyz.gz", ".gtopo", ".gtopo.gz")):
         try:
-            if low_name.endswith(".dxf"):
-                topo = parse_dxf_stream(io.StringIO(decoded.decode("utf-8", errors="replace")), filename)
+            if low_name.endswith((".gtopo", ".gtopo.gz")):
+                topo = parse_gtopo_bytes(decoded, fallback_filename=filename)
+            elif low_name.endswith((".dxf", ".dxf.gz")):
+                orig_name = filename[:-3] if low_name.endswith(".gz") else filename
+                topo = parse_dxf_bytes(decoded, orig_name)
             else:
-                topo = parse_xyz_bytes(decoded, filename)
+                orig_name = filename[:-3] if low_name.endswith(".gz") else filename
+                topo = parse_xyz_bytes(decoded, orig_name)
+            eff_name = topo.get("filename") or filename
             b = topo["bounds"]
             return (
                 "topografia",
                 topo,
-                f"Cargado '{filename}' como Topografía 3D ({topo['points_count']:,} puntos · Z: {b['zmin']:.1f}–{b['zmax']:.1f} m).",
+                f"Cargado '{eff_name}' como Topografía 3D ({topo['points_count']:,} puntos · Z: {b['zmin']:.1f}–{b['zmax']:.1f} m).",
                 True,
             )
         except Exception as exc:

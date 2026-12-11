@@ -7,6 +7,7 @@ import type {
   StructureItem,
   UploadFeedback,
 } from '../types/geomechanics';
+import { prepareTopographyUploadFile } from '../utils/dxfParser';
 
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 export const ENSAYOS_ESPECIALES_URL =
@@ -123,7 +124,10 @@ export async function uploadTabularFilesApi(
 ): Promise<{ feedback: UploadFeedback; bootstrap: BootstrapPayload }> {
   const form = new FormData();
   for (const file of files) {
-    form.append('files', file);
+    const prepared = file.name.toLowerCase().endsWith('.dxf')
+      ? await prepareTopographyUploadFile(file)
+      : file;
+    form.append('files', prepared);
   }
   form.append('target_key', targetKey || 'auto');
   form.append('project', project);
@@ -138,8 +142,9 @@ export async function uploadTopographyFileApi(
   project: ProjectName,
   source: SourceMode,
 ): Promise<{ feedback: UploadFeedback; bootstrap: BootstrapPayload }> {
+  const prepared = await prepareTopographyUploadFile(file);
   const form = new FormData();
-  form.append('file', file);
+  form.append('file', prepared);
   form.append('project', project);
   form.append('source', source);
   return requestJson<{ feedback: UploadFeedback; bootstrap: BootstrapPayload }>(

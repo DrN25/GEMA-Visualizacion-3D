@@ -129,3 +129,53 @@ def test_topography_xyz_upload_session():
     assert "Topografía 3D" in body["feedback"]["message"]
     topo_row = next(row for row in body["bootstrap"]["tables_summary"]["rows"] if row["key"] == "topografia")
     assert topo_row["rows_count"] == 4
+
+
+def test_topography_dxf_and_gtopo_gz_upload_session():
+    import gzip
+    import json
+    import struct
+    import numpy as np
+
+    dxf_content = (
+        b"0\nSECTION\n2\nENTITIES\n"
+        b"0\n3DFACE\n8\nTOPO_MINA\n"
+        b"10\n792000.0\n20\n8442000.0\n30\n4100.0\n"
+        b"11\n792100.0\n21\n8442000.0\n31\n4120.0\n"
+        b"12\n792000.0\n22\n8442100.0\n32\n4135.0\n"
+        b"0\nENDSEC\n0\nEOF\n"
+    )
+    r_dxf = client.post(
+        "/api/upload/topography",
+        files={"file": ("mina.dxf", dxf_content, "application/octet-stream")},
+        data={"project": "Ferrobamba", "source": "excel"},
+        headers={"X-Session-Id": "user-topo-dxf"},
+    )
+    assert r_dxf.status_code == 200
+    body_dxf = r_dxf.json()
+    assert "mina.dxf" in body_dxf["feedback"]["message"]
+    topo_row_dxf = next(row for row in body_dxf["bootstrap"]["tables_summary"]["rows"] if row["key"] == "topografia")
+    assert topo_row_dxf["rows_count"] == 3
+
+    meta = json.dumps({
+        "filename": "mina_compacta.dxf",
+        "layers": ["TOPO_MINA"],
+        "entity_counts": {"3DFACE": 1},
+        "source_points_count": 3,
+    }).encode("utf-8")
+    coords = np.array([792000.0, 792100.0, 792000.0, 8442000.0, 8442000.0, 8442100.0, 4100.0, 4120.0, 4135.0], dtype="<f8").tobytes()
+    raw_gtopo = b"GTOPO1\n" + struct.pack("<I", len(meta)) + meta + coords
+    gz_gtopo = gzip.compress(raw_gtopo)
+
+    r_gz = client.post(
+        "/api/upload/topography",
+        files={"file": ("mina_compacta.dxf.gtopo.gz", gz_gtopo, "application/gzip")},
+        data={"project": "Ferrobamba", "source": "excel"},
+        headers={"X-Session-Id": "user-topo-gtopo"},
+    )
+    assert r_gz.status_code == 200
+    body_gz = r_gz.json()
+    assert "mina_compacta.dxf" in body_gz["feedback"]["message"]
+    topo_row_gz = next(row for row in body_gz["bootstrap"]["tables_summary"]["rows"] if row["key"] == "topografia")
+    assert topo_row_gz["filename"] == "mina_compacta.dxf"
+    assert topo_row_gz["rows_count"] == 3

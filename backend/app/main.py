@@ -32,7 +32,7 @@ from app.state import (
     resolve_datasets,
 )
 from core.data_loader import import_dataset_from_bytes
-from core.dxf_loader import parse_dxf_stream, parse_xyz_bytes
+from core.dxf_loader import parse_dxf_bytes, parse_dxf_stream, parse_gtopo_bytes, parse_xyz_bytes
 from core.scene_builder import build_3d_scene_payload
 from core.sql_loader import VALID_PROJECTS
 
@@ -219,7 +219,8 @@ def upload_tabular_files(
         fname = up.filename or "archivo"
         detected_key, data_obj, msg, is_ok = import_dataset_from_bytes(raw_bytes, fname, target_key=target)
         if is_ok and detected_key == "topografia" and isinstance(data_obj, dict):
-            apply_topography_upload_to_session(sid, data_obj, fname)
+            eff_name = data_obj.get("filename") or fname
+            apply_topography_upload_to_session(sid, data_obj, eff_name)
             ok_msgs.append(msg)
         elif is_ok and detected_key:
             apply_tabular_upload_to_session(sid, detected_key, data_obj, fname)
@@ -258,21 +259,26 @@ def upload_topography_file(
     low = fname.lower()
 
     try:
-        if low.endswith(".dxf"):
+        if low.endswith((".gtopo", ".gtopo.gz")):
+            topo_data = parse_gtopo_bytes(file.file.read(), fallback_filename=fname)
+        elif low.endswith(".dxf.gz"):
+            topo_data = parse_dxf_bytes(file.file.read(), filename=fname[:-3])
+        elif low.endswith(".dxf"):
             text_stream = io.TextIOWrapper(file.file, encoding="utf-8", errors="replace", newline=None)
             topo_data = parse_dxf_stream(text_stream, filename=fname)
         else:
             raw_bytes = file.file.read()
             topo_data = parse_xyz_bytes(raw_bytes, filename=fname)
 
-        apply_topography_upload_to_session(sid, topo_data, fname)
+        eff_name = topo_data.get("filename") or fname
+        apply_topography_upload_to_session(sid, topo_data, eff_name)
         with _SCENE_HTTP_LOCK:
             _SCENE_HTTP_CACHE.clear()
 
         b = topo_data["bounds"]
         feedback = {
             "level": "success",
-            "message": f"Cargado '{fname}' como Topografía 3D ({topo_data['points_count']:,} puntos · Z: {b['zmin']:.1f}–{b['zmax']:.1f} m).",
+            "message": f"Cargado '{eff_name}' como Topografía 3D ({topo_data['points_count']:,} puntos · Z: {b['zmin']:.1f}–{b['zmax']:.1f} m).",
         }
     except Exception as exc:
         feedback = {"level": "danger", "message": f"Error procesando topografía '{fname}': {exc}"}
